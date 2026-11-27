@@ -26,7 +26,6 @@ jobs:
         export BUNDLE_JOBS=4
         export BUNDLE_RETRY=3
         bundle install
-        npm install --no-audit --no-fund
     useTTY: false
     condition: SUCCESSFUL
     optional: false
@@ -39,15 +38,12 @@ jobs:
       commands: |
         set -e
         export PATH="/usr/local/bin:$PATH"
-        npm run build
         export JEKYLL_ENV="production"
         bundle exec jekyll build
-        for f in _site/friends/index.html _site/assets/js/chirpy-enhance.min.js; do
-          if [ ! -f "$f" ]; then
-            echo "Build failed! $f not found."
-            exit 1
-          fi
-        done
+        if [ ! -f _site/index.html ]; then
+          echo "Build failed! _site/index.html not found."
+          exit 1
+        fi
         du -sh _site/
     useTTY: false
     condition: SUCCESSFUL

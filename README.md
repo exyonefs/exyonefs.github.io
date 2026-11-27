@@ -10,8 +10,6 @@
 
 ## Quick Start
 
-Before you begin, make sure you have Node.js and npm installed.
-
 ```bash
 # Start local development server with hot reload
 jekyll serve
@@ -22,6 +20,10 @@ jekyll build
 
 The production build will be generated in the `_site/` directory.
 
+The browser bundle is maintained in the separate
+[web-assets](https://github.com/exyonefs/web-assets) repository and served from
+jsDelivr, so this repository only needs Jekyll/Bundler to build.
+
 ## Project Structure
 
 ```text
@@ -30,12 +32,12 @@ The production build will be generated in the `_site/` directory.
 ├── _includes/      # Template components
 ├── _layouts/       # Layout templates
 ├── _posts/         # Blog posts
-├── pages/          # Standalone pages
+├── _tabs/          # Standalone pages
 ├── assets/         # Static resources
 │   ├── css/        # Stylesheets
 │   ├── js/         # JavaScript files
-│   └── images/     # Images
-└── media/          # Post media
+│   └── lib/        # Vendored libraries
+└── web-assets/     # Separate front-end repository, published via jsDelivr
 ```
 
 ## License

@@ -11,12 +11,10 @@ _site
 # RubyGems
 *.gem
 
-# NPM dependencies
+# Front-end toolchain moved to the separate web-assets repository
 node_modules
 package-lock.json
-
-# Build-time script output (compiled from _frontend/pages before running)
-.cache
+web-assets/
 
 # IDE configurations
 .idea
@@ -34,8 +32,3 @@ assets/js/dist
 .DS_Store
 Thumbs.db
 
-# NPM build output
-friends/
-assets/css/friends.css
-assets/js/chirpy-enhance.min.js
-assets/js/friends.js

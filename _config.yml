@@ -141,7 +141,7 @@ comments:
     reactions_enabled: true # optional, default to the value of `1`
   # Waline options › https://waline.js.org/
   waline:
-    server_url: https://cmt.exyon.ee/.netlify/functions/waline
+    server_url: https://cmt.exyon.ee
     cdn: jsdelivr          # jsdelivr | unpkg | custom base url
     emoji:                 # Emoji packages
       - https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/weibo
@@ -154,9 +154,9 @@ comments:
     login: enable          # enable | force | disable
     word_limit: 0
     page_size: 10
-    pageview: false         # Page views statistics
-    image_uploader: false
-    search: false
+    pageview: enable         # Page views statistics
+    image_uploader: enable
+    search: enable
 
 # Self-hosted static assets, optional › https://github.com/cotes2020/chirpy-static-assets
 assets:
@@ -228,14 +228,6 @@ defaults:
     values:
       layout: page
       permalink: /:title/
-  - scope:
-      path: ""
-      type: poems
-    values:
-      layout: post
-      comments: false
-      toc: false
-      permalink: /poems/:year/:month/:title/
 
 sass:
   style: compressed
@@ -265,9 +257,9 @@ exclude:
   - purgecss.js
   - "*.config.js"
   - "package*.json"
-  # TypeScript sources + toolchain for the front-end bundle; only the compiled
-  # output in assets/js/chirpy-enhance.min.js is published.
-  - _frontend
+  # The front-end toolchain lives in the separate web-assets repository; the
+  # compiled bundle is served from jsDelivr.
+  - web-assets
   - node_modules
   - tsconfig.json
 
@@ -284,7 +276,7 @@ jekyll-archives:
 # The whole block below is serialised verbatim onto the script tag
 # (`data-config`, one line in _includes/metadata-hook.html); the script
 # camelCases the snake_case keys itself, and every key is optional - defaults
-# live in _frontend/src/core.ts.
+# live in web-assets/src/jekyll-enhance/core.ts.
 chirpy_enhance:
   # Simplified <-> Traditional Chinese toggle, Alt+Z or context menu.
   zh_convert:
