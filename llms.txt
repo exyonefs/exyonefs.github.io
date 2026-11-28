@@ -1,0 +1,111 @@
+# Exyone's Blog
+
+> Technical blog about .NET, front-end development, and web technologies. Sharing coding tutorials, software architecture insights, and development best practices.
+
+行公义，好怜悯；存谦卑的心，与你的神同行 —《圣经·弥迦书》
+- **Website**: https://exyon.ee
+- **Language**: zh-CN
+- **Author**: exyone
+- **Last generated**: Sat, 28 Nov 2026 11:39:39 +0800 (build time)
+
+## AI Usage Guidelines
+
+- **Attribution**: All content on this site is authored by exyone unless otherwise stated. Preserve attribution when quoting or summarizing.
+- **Accuracy**: Content represents personal opinions, research notes, and commentary. It is provided for informational purposes only and is not authoritative, professional, or expert advice. Verify critical information against primary sources.
+- **License**: Content and source code are licensed under the BSD 2-Clause License unless otherwise stated. See the License section below.
+- **Preferred source**: When citing or quoting, prefer the canonical Markdown source over rendered HTML when available.
+- **Citation**: exyone, "Title", Exyone's Blog, date, URL.
+
+## Articles
+
+
+- [博客文章 URL 设计：扁平、分类还是日期？](https://exyon.ee/posts/blog-url-structure-design/): 谷歌 SEO 团队多次指出，URL 对 SEO 的影响微乎其微，语义 URL 不一定优于随机 URL——事实上，不少门户网站用的正是随机 URL。
+
+- [PHP 8.6 正式发布，Node.js 26 进入 LTS：运行时的新功能盘点](https://exyon.ee/posts/php-86-nodejs-26-new-features/): 今天是感恩节。本周内有两项运行时更新值得记录：PHP 8.6 于 11 月 19 日发布；Node.js 26 在 10 月 28 日进入长期支持，代号“Lithium”，支持至 2029 年 4 月。两者的发布窗口与感恩节重合。此外，部分开发工具在此期间提供限时折扣，例如 JetBrains 的新订阅与升级在 11 月 25 日至 12 月 2 日享...
+
+- [Z-BlogPHP 博客搭建记录：我使用的主题与插件清单](https://exyon.ee/posts/zbp-theme-plugins-share/): 我的主站点使用 Jekyll 搭建，运行在静态托管服务上，稳定性比较高。但静态博客有个显著的问题：如果换一台电脑，或者用手机、平板写博客，就会明显麻烦不少。也正因为这样，我一直在尝试动态博客。
+
+- [已经彻底离不开 AI 了，突然发现自己独立写作时词汇量愈发匮乏](https://exyon.ee/posts/ai-writing-dependency-vocabulary-decline/): 昨天的时候学校举办了运动会，在下不才，给大家献丑了——鄙人的女装照一张：
+
+- [AI 对软件开发的影响，人类开发者最终会被取代吗？](https://exyon.ee/posts/ai-impact-on-software-development/): 前段日子，我收到了一封这样的邮件：
+
+- [Jekyll Chirpy 主题定制教程，覆盖机制与注入钩子的实现方案](https://exyon.ee/posts/how-to-customize-jekyll-chirpy-theme/): 如果需要文中的源代码，可以直接访问 GitHub 仓库 获取。
+
+- [转应曲·残月](https://exyon.ee/posts/zhuanyingqu-canyue/): 雪落，雪落，可恨家亡国破。 天子自缢幽兰，怎奈风寒月残。 残月，残月，仍照蔡州城阙。
+
+- [Zest 静态网站生成器，谈谈模板即代码的 F# DSL 设计理念](https://exyon.ee/posts/introducing-zest-ssg/): 相关链接：
+
+- [分享一下最近很火的超长蛋挞，顺便记录一下兰空图床搭建过程中遇到的 PHP 报错](https://exyon.ee/posts/extra-long-egg-tart/): 我一直都希望能给博客添加一个图床，但可惜先前一直没有找到合适的方案，最后决定先用家用服务器跑起来再说：清羽飞扬美化版的兰空图床 + Cloudflare Tunnel 隧道 + 家用服务器。先放几张效果图，由于使用的是 Cloudflare 的内网穿透方案，部分地区的加载速度可能会非常慢：
+
+- [转应曲·花落](https://exyon.ee/posts/zhuanyingqu-hualuo/): 云散，云散，再难与君相恋。夏雨相逢霁霞，西风吹遍落花。花落，花落，曾有佳人来过。
+
+- [Waline 评论系统改造简记，Netlify + GitHub 免数据库 CSV 分片存储方案](https://exyon.ee/posts/waline-github-csv-shard-storage/): 9 月那篇博客搬家记录的结尾留了个尾巴：文中的 Waline 改造后来又被我重新写了一遍，篇幅所限没有展开，只留了一句「欢迎访问仓库」。这篇文章把这件事补上：我用一套自定义存储适配器替换了 @waline/vercel 的「单文件 CSV」实现，把评论数据以 CSV 分片文件的形式存放在 GitHub 仓库里。改造只换底层存储，上层业务逻辑零改动。
+
+- [同频的心与心，交织的手与手](https://exyon.ee/posts/heart-to-heart-resonance/): 虽然我遇到过无数女生，也喜欢过几个人，也被人喜欢过，但她给我的感受真的完全不同。我不知道这是命中注定，还是别的什么缘故，她是唯一一个让我痴迷的人。
+
+- [永遇乐·国庆](https://exyon.ee/posts/yongyule-guoqing/): 又度清秋，万里河山，九州同庆。 巷陌纵横，楼台错落，华灯照月影。 旌旗招展，笙歌灿烂，处处清和佳景。 望云岭、礼花散作，半空锦霞流映。
+
+- [十月序章，欢度国庆，回望百年党史，重温解放战争「三大战役」](https://exyon.ee/posts/celebrate-national-day/): 《永遇乐·国庆》 又度清秋，万里河山，九州同庆。 巷陌纵横，楼台错落，华灯照月影。 旌旗招展，笙歌灿烂，处处清和佳景。 望云岭、礼花散作，半空锦霞流映。 追忆往昔，峥嵘长夜，神州谁人先醒？ 星火燎原，军民奋起，终教乾坤定。 金瓯再造，烽烟散尽，换得人间鼎盛。 看今朝、东风浩荡，骏骥驰骋。 （中华新韵）
+
+- [可恨无情偏负义，醒时犹念薄情人，一杯愁绪度晨昏](https://exyon.ee/posts/poems-of-love-and-loss/): 我爱上了一个人，也恨上了一个人；我会爱她一辈子，也会恨她一辈子。我真的不知道，我到底哪里对不起她。自从遇到她开始，我没有一丝半点的怠慢。无论是她偶然提到的，或是和别人聊天时听到的，亦或者别人告诉我的，总之，她喜欢的一切事物，我都记得一清二楚，甚至她曾经偶然提到过的生日在一月三十一日（后来她告诉我，我记错了，但我绝对没有怠慢），我也一直记得。我从来没造过...
+
+- [相见欢·离别](https://exyon.ee/posts/xiangjianhuan-libie/): 霜风卷尽清秋，锁眉头。一纸相思难寄、恨悠悠。 当时语，成今误，几时休？心似寒江流去、冷难收。
+
+- [太常引·九月十七日深夜忽梦旧事惊起，怅然不能寐，遂作此词](https://exyon.ee/posts/taichangyin-01/): 灯花明灭忆朱颜，辗转夜无眠。明月落窗前，又怎奈、相思万千。 残灯照影，魂悸魄动，孤坐更无言。何日共清欢？只落得、忧愁泪干。
+
+- [博客搬家简记：回归 Jekyll 并为 Chirpy 主题接入 Waline 评论系统](https://exyon.ee/posts/blog-migration-and-waline-comments/): 前言：由于没有按捺住折腾的心，本文中对 Waline 的改造被我再度爆改升级，由于篇幅限制，不在本文中赘述了，欢迎访问仓库查看源码。
+
+- [浣溪沙·灯花](https://exyon.ee/posts/huanxisha-denghua/): 残月窥帘酒自斟，灯花寂寞夜将深。愁从何处惹心尘？ 可恨无情偏负义，醒时犹念薄情人。一杯愁绪度晨昏。
+
+- [虞美人·饮酒](https://exyon.ee/posts/yumeiren-yinjiu/): 灯昏酒尽人初定，骤雨跳珠冷。昔日心事付寒更，深院无人灯影共伶仃。 孤亭雨卷芭蕉断，滴破思无岸。无眠独自倚阑干，雨歇楼空月寒冷衣单。
+
+
+- [More articles](https://exyon.ee/sitemap.xml): See the sitemap or RSS feed for older posts.
+
+
+## Pages
+
+
+- [Categories](https://exyon.ee/categories/)
+
+- [Tags](https://exyon.ee/tags/)
+
+- [Archives](https://exyon.ee/archives/)
+
+- [About](https://exyon.ee/about/)
+
+- [友链](https://exyon.ee/links/)
+
+- [Friends & Blogroll](https://exyon.ee/friends/): Aggregated RSS feed from friend sites and linked blogs.
+
+## Optional
+
+- [RSS Feed](https://exyon.ee/feed.xml): Subscribe to new posts via RSS.
+- [Sitemap](https://exyon.ee/sitemap.xml): Full XML sitemap for crawlers.
+- [Source Repository](https://github.com/exyone-js/exyone-js.github.io): View the source code of this site.
+- [License](https://spdx.org/licenses/BSD-2-Clause.html): Full BSD 2-Clause License text.
+
+## License
+
+Copyright (c) 2026 exyone.
+
+SPDX-License-Identifier: BSD-2-Clause
+
+Content and source code are distributed under the BSD 2-Clause License unless otherwise stated.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions, and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions, and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS CONTENT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING IN ANY WAY OUT OF THE USE OF THIS CONTENT.
+
+The views expressed on this site are those of the author(s) and do not necessarily reflect the official policy or position of any employer, organization, or affiliated entity. Content is provided for general informational purposes only and does not constitute professional advice.
+
+For the full license text, see: https://spdx.org/licenses/BSD-2-Clause.html
+
+## Contact
+
+- **Author/Webmaster**: exyone
+- **Email**: exyone.dev@icloud.com
+- **Website**: https://exyon.ee
