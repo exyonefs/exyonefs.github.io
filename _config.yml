@@ -154,7 +154,7 @@ comments:
     login: enable          # enable | force | disable
     word_limit: 0
     page_size: 10
-    pageview: enable         # Page views statistics
+    pageview: true           # Page views statistics
     image_uploader: enable
     search: enable
 

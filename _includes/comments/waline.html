@@ -40,7 +40,7 @@
         placeholder: {{ waline.locale.placeholder | jsonify }}
       },
       {%- endif %}
-      pageview: {{ waline.pageview | default: false }}
+      pageview: {{ waline.pageview | default: false | jsonify }}
     };
 
     /* ---------------- dom ---------------- */
