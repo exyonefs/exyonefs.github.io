@@ -3,25 +3,10 @@
 {%- if waline.server_url -%}
 
 <noscript>
-  <p style="margin: 2.5rem 0; color: #757575;">Comments require JavaScript.</p>
+  <p class="waline-noscript">Comments require JavaScript.</p>
 </noscript>
 
 <link rel="stylesheet" href="{{ '/assets/lib/waline/waline.css' | relative_url }}">
-
-<style>
-  #comments-wrapper {
-    margin-top: 2.5rem;
-  }
-
-  #waline {
-    animation: wl-reveal 0.25s ease both;
-  }
-
-  @keyframes wl-reveal {
-    from { opacity: 0; transform: translateY(-4px); }
-    to   { opacity: 1; transform: none; }
-  }
-</style>
 
 <script type="module">
   (function () {
