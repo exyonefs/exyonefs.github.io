@@ -3,6 +3,7 @@ title: "博客文章 URL 设计：扁平、分类还是日期？"
 date: 2026-11-28
 categories: [devlog]
 tags: [blog, frontend]
+pin: true
 ---
 
 谷歌 SEO 团队多次指出，URL 对 SEO 的影响微乎其微，语义 URL 不一定优于随机 URL——事实上，不少门户网站用的正是随机 URL。
