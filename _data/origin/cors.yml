@@ -23,17 +23,17 @@ webfonts: https://fonts.loli.net/css2?family=Lato:wght@300;400&family=Noto+Sans+
 
 # Libraries
 #
-# Third-party bundles are mirrored under assets/lib so that page rendering no
+# Third-party bundles are mirrored under assets/libs so that page rendering no
 # longer depends on cdn.jsdelivr.net. `jsdelivr-combine.html` only merges URLs
 # on the jsDelivr domain, so plain paths below are emitted one <script> each.
 # Fonts and the Waline emoji sets are still served from remote mirrors.
 
 bootstrap:
-  css: /assets/lib/bootstrap/bootstrap.min.css
+  css: /assets/libs/bootstrap/bootstrap.min.css
 
 toc:
-  css: /assets/lib/tocbot/tocbot.min.css
-  js: /assets/lib/tocbot/tocbot.min.js
+  css: /assets/libs/tocbot/tocbot.min.css
+  js: /assets/libs/tocbot/tocbot.min.js
 
 fontawesome:
   css: https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/font-awesome/7.0.1/css/all.min.css
@@ -42,25 +42,29 @@ search:
   js: https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/simple-jekyll-search/1.0.3/jekyll-search.min.js
 
 mermaid:
-  js: /assets/lib/mermaid/mermaid.min.js
+  js: /assets/libs/mermaid/mermaid.min.js
 
 dayjs:
   js:
-    common: /assets/lib/dayjs/dayjs.min.js
-    locale: /assets/lib/dayjs/locale/:LOCALE.js
-    relativeTime: /assets/lib/dayjs/plugin/relativeTime.js
-    localizedFormat: /assets/lib/dayjs/plugin/localizedFormat.js
+    common: /assets/libs/dayjs/dayjs.min.js
+    locale: /assets/libs/dayjs/locale/:LOCALE.js
+    relativeTime: /assets/libs/dayjs/plugin/relativeTime.js
+    localizedFormat: /assets/libs/dayjs/plugin/localizedFormat.js
 
 glightbox:
-  css: /assets/lib/glightbox/glightbox.min.css
-  js: /assets/lib/glightbox/glightbox.min.js
+  css: /assets/libs/glightbox/glightbox.min.css
+  js: /assets/libs/glightbox/glightbox.min.js
 
 lazy-polyfill:
-  css: /assets/lib/loading-attribute-polyfill/loading-attribute-polyfill.min.css
-  js: /assets/lib/loading-attribute-polyfill/loading-attribute-polyfill.umd.min.js
+  css: /assets/libs/loading-attribute-polyfill/loading-attribute-polyfill.min.css
+  js: /assets/libs/loading-attribute-polyfill/loading-attribute-polyfill.umd.min.js
 
 clipboard:
-  js: /assets/lib/clipboard/clipboard.min.js
+  js: /assets/libs/clipboard/clipboard.min.js
 
 mathjax:
   js: https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js
+
+waline:
+  css: /assets/libs/waline/waline.css
+  js: /assets/libs/waline/waline.js

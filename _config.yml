@@ -139,24 +139,24 @@ comments:
     input_position: top # optional, default to 'bottom'
     lang: # optional, default to the value of `site.lang`
     reactions_enabled: true # optional, default to the value of `1`
-  # Waline options › https://waline.js.org/
+  # Waline options › https://waline.js.org
   waline:
-    server_url: https://cmt.exyon.ee
-    cdn: jsdelivr          # jsdelivr | unpkg | custom base url
-    emoji:                 # Emoji packages
+    server_url: https://cmt.exyon.ee # fill with the Waline server URL. › https://waline.js.org/guide/get-started/
+    cdn: jsdelivr # optional, default to 'jsdelivr' › [jsdelivr | unpkg | custom base URL]
+    dark: # optional, CSS selector for dark mode, default to 'html[data-bs-theme="dark"]'
+    lang: zh-CN # optional, default to 'en-US'
+    emoji: # optional, emoji packages, e.g. [https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/weibo]
       - https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/weibo
       - https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/tieba
       - https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/bilibili
       - https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/qq
-    reaction: true        # Article reactions
     meta: [nick, mail, link]
     required_meta: [nick]
-    login: enable          # enable | force | disable
-    word_limit: 0
-    page_size: 10
-    pageview: true           # Page views statistics
-    image_uploader: enable
-    search: enable
+    login: enable # optional, default to 'disable' › [enable | force | disable]
+    image_uploader: disable # optional, set to 'enable' to allow image uploads, default to false
+    locale:
+      placeholder: # optional, the placeholder text of the comment box
+    pageview: true # optional, whether to count page views, default to false
 
 # Self-hosted static assets, optional › https://github.com/cotes2020/chirpy-static-assets
 assets:
@@ -216,7 +216,7 @@ defaults:
       toc: true # Display TOC column in posts.
       # DO NOT modify the following parameter unless you are confident enough
       # to update the code of all other post links in this project.
-      permalink: /posts/:title/
+      permalink: /posts/:slug/
   - scope:
       path: _drafts
     values:
@@ -240,12 +240,6 @@ compress_html:
   ignore:
     envs: [development]
 
-# Jekyll skips underscore-prefixed paths by default; force the platform
-# header rules file through so it lands at the root of _site for Cloudflare
-# Pages / Netlify (see `_headers` and netlify.toml).
-include:
-  - _headers
-
 exclude:
   - "*.gem"
   - "*.gemspec"
@@ -256,11 +250,6 @@ exclude:
   - purgecss.js
   - "*.config.js"
   - "package*.json"
-  # The front-end toolchain lives in the separate web-assets repository; the
-  # compiled bundle is served from jsDelivr.
-  - web-assets
-  - node_modules
-  - tsconfig.json
 
 jekyll-archives:
   enabled: [categories, tags]
@@ -270,58 +259,3 @@ jekyll-archives:
   permalinks:
     tag: /tags/:name/
     category: /categories/:name/
-
-# ChirpyEnhance front-end modules.
-# The whole block below is serialised verbatim onto the script tag
-# (`data-config`, one line in _includes/metadata-hook.html); the script
-# camelCases the snake_case keys itself, and every key is optional - defaults
-# live in web-assets/src/jekyll-enhance/core.ts.
-chirpy_enhance:
-  # Simplified <-> Traditional Chinese toggle, Alt+Z or context menu.
-  zh_convert:
-    enabled: true
-    auto_detect: true      # infer the initial mode from navigator.language
-
-  # Background music card; Howler.js is used purely as an audio engine.
-  player:
-    enabled: true
-    volume: 0.7
-    order: random          # list | random | single | circulation
-    # Audius configuration
-    audius:
-      playlistId: "DOPRl"
-    cdn:
-      js:
-        - "/assets/lib/howler/howler.min.js"
-
-  # Floating daily quote card.
-  quotes:
-    enabled: true
-    endpoints:
-      - "https://quot.exyon.ee/api/quotes"
-
-  # Reading progress bar.
-  reading:
-    enabled: true
-
-  # Particle network backdrop on #particles-bg. The context menu can switch it
-  # off at runtime; that choice is stored per browser and wins over this value.
-  particles:
-    enabled: true
-
-  # Custom context menu.
-  menu:
-    enabled: true
-    submenu: true
-    groups:
-      selection: true
-      link: true
-      image: true
-      code: true
-      page: true
-
-  # Click decoration: word | ripple | confetti | none.
-  click_effect:
-    mode: word
-    throttle: 80
-    max: 6

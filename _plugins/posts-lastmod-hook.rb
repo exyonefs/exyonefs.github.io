@@ -3,6 +3,8 @@
 # Check for changed posts
 
 Jekyll::Hooks.register :posts, :post_init do |post|
+  # Remote posts injected by build-fetch-posts.rb are not backed by local files.
+  next unless File.file?(post.path)
 
   commit_num = `git rev-list --count HEAD "#{ post.path }"`
 
