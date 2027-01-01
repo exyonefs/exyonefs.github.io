@@ -174,8 +174,6 @@ jobs:
         git checkout -b main
         git config user.email "[email protected]"
         git config user.name "OneDev CI"
-        # Codeberg Pages custom domain.
-        echo "exyone.de5.net" > .domains
         git add -A
         git commit -m "Deploy: Update site from OneDev build #@build_number@"
         git remote add origin "$REPO_URL"

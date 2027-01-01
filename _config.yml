@@ -240,6 +240,12 @@ compress_html:
   ignore:
     envs: [development]
 
+include:
+  - CNAME
+  - .domains
+  - netlify.toml
+  - vercel.json
+
 exclude:
   - "*.gem"
   - "*.gemspec"

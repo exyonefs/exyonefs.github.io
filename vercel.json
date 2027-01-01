@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "echo \"skip build\"",
+  "outputDirectory": ".",
+  "git": {
+    "deploymentEnabled": {
+      "*": false,
+      "gh-pages": true
+    }
+  }
+}
