@@ -10,7 +10,7 @@ require "nokogiri"
 
 module ZbpPosts
   module BuildFetcher
-    API_URL = "http://192.168.1.58:6609/zb_system/api.php"
+    API_URL = "http://127.0.0.1:6609/zb_system/api.php"
     PER_PAGE = 50
     TIMEOUT = 15
 
