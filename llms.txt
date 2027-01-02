@@ -1,0 +1,111 @@
+# Exyone's Blog
+
+> Technical blog about .NET, front-end development, and web technologies. Sharing coding tutorials, software architecture insights, and development best practices.
+
+行公义，好怜悯；存谦卑的心，与你的神同行 —《圣经·弥迦书》
+- **Website**: https://exyon.ee
+- **Language**: zh-CN
+- **Author**: exyone
+- **Last generated**: Sat, 02 Jan 2027 13:47:29 +0800 (build time)
+
+## AI Usage Guidelines
+
+- **Attribution**: All content on this site is authored by exyone unless otherwise stated. Preserve attribution when quoting or summarizing.
+- **Accuracy**: Content represents personal opinions, research notes, and commentary. It is provided for informational purposes only and is not authoritative, professional, or expert advice. Verify critical information against primary sources.
+- **License**: Content and source code are licensed under the BSD 2-Clause License unless otherwise stated. See the License section below.
+- **Preferred source**: When citing or quoting, prefer the canonical Markdown source over rendered HTML when available.
+- **Citation**: exyone, "Title", Exyone's Blog, date, URL.
+
+## Articles
+
+
+- [现代语文教育对古典诗词曲的两大误解：“愈趋自由”的格律与“豪放”、“婉约”二分法](https://exyon.ee/posts/27019b81mf/): 把唐诗、宋词、元曲讲成格律逐渐解放的过程，再把词分成豪放、婉约两派，这两句话在现代语文教学上是很常见的理论。问题在于，它们都不是无需论证的文学史常识，而是两个已经被清代文学家反复重新解读过的粗糙框架。更麻烦的是，教材编排与通俗解读常常把这两个误解固化：语文教材对格律完全没有任何介绍，同时元曲选得少，选进去的又多是衬字密集、读感流畅的篇目；词则一味地用不...
+
+- [我把我自己“蒸馏”了：我根据自己的写作习惯和经验，编写了一份 AI 写作辅助提示词](https://exyon.ee/posts/2701h4a27j/): 说来可笑，在多次炮轰 AI 写作的问题之后，我现在对于“AI 腔”这种遭人厌恶的语言风格已经是了如指掌了。对症下药，我根据我本人的经验编写了这份 AI 提示词，或许可以帮到一些依赖 AI 进行写作的博主。
+
+- [通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建](https://exyon.ee/posts/2701d7lxxn/): 为什么不继续用一次性导出
+
+- [新的一年就要到了，我却什么都没准备好…](https://exyon.ee/posts/2612es7lys/): 可惜啊，这一年做了很多事情，却似乎又什么都没做。结交了许多新的朋友，能称得上是知己的却少之又少；和昔日小学、初中时的同学已经彻底分道扬镳，却也没能有什么值得回忆品味的瞬间。似乎我的存在就是一个透明，终究是人生的匆匆过客罢了，无法在任何人的印象里留下美好的时刻。
+
+- [好累，好迷茫……还是好喜欢](https://exyon.ee/posts/2612k4omu9/): 看到这个标题，熟悉我的人想必已经知道了，我又开始当舔狗了。只是这一次……更加迷茫了，我已经舔过不知道有多少个人了，最后都是不欢而散。
+
+- [在 .NET 中复用单个 CSI/FSI 进程执行多个脚本的方法实践](https://exyon.ee/posts/26120k7k2n/): 如果你对 .NET 生态有深入的了解，一定知道 C# 和 F# 都提供了专属的交互式编程模式，其本质与 Python 的 Interactive Mode 类似，都属于 REPL（Read–Eval–Print–Loop，读取-求值-输出-循环）环境。
+
+- [一封写给自己的情书：一定要对自己温柔一点](https://exyon.ee/posts/2612a9hy4w/): 我给好几个喜欢的女孩子写过情书，但结果都不尽人意，不是被拒绝，就是发现真实的她与我心目中的她有些出入。其实我对感情的要求很简单：只要愿意对我温柔、关心我，我是一定要滴水之恩，涌泉相报的。
+
+- [分享两个有趣的词牌名：《入塞》与《八归》](https://exyon.ee/posts/2612t8xmbd/): 《入塞》与《八归》词牌简介
+
+- [让 AI 回到它应该出现的位置，别踏马再用 AI 代笔写作了！](https://exyon.ee/posts/26121umcas/): 这篇文章是用于骂一些用 AI 做站的人，以及骂曾经的我。
+
+- [在学校里玩班主任的电脑](https://exyon.ee/posts/26128ypt1r/): 主打一个嚣张跋扈
+
+- [勿忘国殇：今天是南京大屠杀纪念日](https://exyon.ee/posts/26128se9el/): 记得以前的 12 月 13 日，各大平台软件都会暂停使用并变为黑白色调，勿忘国殇，振兴中华……
+
+- [盘点那些 AI 爱用的词——以及它们为什么让人反胃](https://exyon.ee/posts/2612y4w2f7/): 标题中的“反胃”指下文分析的不适与厌恶反应，不作为对文本作者的判断。本文的分析对象不是单个词，而是词簇在特定位置高频出现时形成的语义错配。单个“边界”或“兜底”在合适语境中可属正常中文。可观察的问题集中在三个维度：语义规格与所指事件不匹配；抽象关系被工程术语或物理动词包装；施动关系与确定程度被系统语言遮蔽。以下按词类、共同机制与不适反应的解释机制展开。
+
+- [Zest SSG v1.2.0 更新介绍：全面接入 Djot 标记语法！](https://exyon.ee/posts/2612jza7ml/): 全面接入了 Djot 标记语法！源自 Markdown，但——青出于蓝而胜于蓝，Djot 有更多优势。起因是我看到涵哲子居的博客采用的是 Djot 标记语言进行写作，因而萌生了为 Zest SSG 添加新的标记语言的支持。
+
+- [BlogsClub - 博客所有权认证](https://exyon.ee/posts/2612spx5aw/): Exyone’s Blog - https://blog.exyon.ee
+
+- [Windows 更新后硬盘坏了，我干脆把桌面系统换成了 deepin Linux](https://exyon.ee/posts/2612h7y1is/): 该死的 Windows 系统更新，把我的固态硬盘搞坏了！现在读不出数据来，现在只好干脆重装一个系统到我的机械硬盘里，可恶的是，Windows 死活装不上，连 PE 环境都进不去，真是气死人了。
+
+- [皆言自古红颜多祸水？不过冲冠一怒为红颜罢了](https://exyon.ee/posts/2612j0u4xa/): 古人把“红颜”与“祸水”联系起来，以我之见，实为不妥。毕竟，敢于“冲冠一怒为红颜”的人，又怎会嫌弃自己那祸水般的红颜呢？吴三桂为陈圆圆颠覆朱明王朝；皇太极为海兰珠丧失入关良机……或许这些“舔狗”眼里，所谓“红颜”比自己还要重要许多。
+
+- [关于“坍绛阁”与《坍绛词集》二三事](https://exyon.ee/posts/2612uwomzb/): 此阁名为坍绛，取落红之委地；集署亦为坍绛，取余香之如故。坍而非毁，落红能护新花；绛而非艳，坠萼犹留余香。龚自珍云：“落红不是无情物，化作春泥更护花。”陆游云：“零落成泥碾作尘，只有香如故。”二语并观，则坍绛之义明；坍非残损，则余香之旨显。绛非艳色，本意存乎落香。
+
+- [重磅狠活，给 Z-BlogPHP 接入 Waline 评论系统!](https://exyon.ee/posts/2612k0fqj8/): 看到这个标题，或许你会疑惑，不就是在模板文件里注入 Waline 评论区的代码片段吗？这算什么重磅狠活。
+
+- [个人使用的 Z-BlogPHP 静态管理中心配置分享](https://exyon.ee/posts/2612ht6t4v/): 关于静态化，我不作过多介绍，基本上所有 PHP 站点都应该做好伪静态设置，网上也有各种各样的伪静态资料。Z-BlogPHP 毕竟是一个很老的程序了，自带的伪静态配置方案与当今主流路由配置习惯相去甚远，因此本人分享了我自己的伪静态配置方案，语义清晰、URL 层级设计现代化。
+
+- [从 Halo 迁移到 Z-BlogPHP 后，我开发了三个插件和一个主题](https://exyon.ee/posts/2612afhdd3/): 这次迁移的直接原因很具体：Halo 的 JVM 虚拟机内存开销实在太大。决定迁到 Z-BlogPHP 之后，“搭积木”式的建站方式确实很舒服，但仍有一些磕磕绊绊。Z-BlogPHP 官方应用商店的插件质量参差不齐，也没有找到特别喜欢的主题。
+
+
+- [More articles](https://exyon.ee/sitemap.xml): See the sitemap or RSS feed for older posts.
+
+
+## Pages
+
+
+- [Categories](https://exyon.ee/categories/)
+
+- [Tags](https://exyon.ee/tags/)
+
+- [Archives](https://exyon.ee/archives/)
+
+- [About](https://exyon.ee/about/)
+
+- [友链](https://exyon.ee/links/)
+
+- [Friends & Blogroll](https://exyon.ee/friends/): Aggregated RSS feed from friend sites and linked blogs.
+
+## Optional
+
+- [RSS Feed](https://exyon.ee/feed.xml): Subscribe to new posts via RSS.
+- [Sitemap](https://exyon.ee/sitemap.xml): Full XML sitemap for crawlers.
+- [Source Repository](https://github.com/exyone-js/exyone-js.github.io): View the source code of this site.
+- [License](https://spdx.org/licenses/BSD-2-Clause.html): Full BSD 2-Clause License text.
+
+## License
+
+Copyright (c) 2027 exyone.
+
+SPDX-License-Identifier: BSD-2-Clause
+
+Content and source code are distributed under the BSD 2-Clause License unless otherwise stated.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions, and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions, and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS CONTENT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING IN ANY WAY OUT OF THE USE OF THIS CONTENT.
+
+The views expressed on this site are those of the author(s) and do not necessarily reflect the official policy or position of any employer, organization, or affiliated entity. Content is provided for general informational purposes only and does not constitute professional advice.
+
+For the full license text, see: https://spdx.org/licenses/BSD-2-Clause.html
+
+## Contact
+
+- **Author/Webmaster**: exyone
+- **Email**: exyone.dev@icloud.com
+- **Website**: https://exyon.ee

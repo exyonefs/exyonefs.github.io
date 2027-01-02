@@ -1,0 +1,1 @@
+const swconf = { cacheName: 'chirpy-1798868888', precacheUrls: [ '/assets/css/jekyll-theme-chirpy.css', '/', '/categories/', '/tags/', '/archives/', '/about/', '/links/', ], denyUrls: ["cmt\\.exyon\\.ee"], purge: false };

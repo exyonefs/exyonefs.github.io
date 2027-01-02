@@ -1,0 +1,1727 @@
+<!doctype html><html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1e"><meta name="viewport" content="width=device-width, user-scalable=no initial-scale=1, shrink-to-fit=no, viewport-fit=cover" ><meta name="generator" content="Jekyll v4.4.1" /><meta property="og:title" content="通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建" /><meta property="og:locale" content="zh_CN" /><meta name="description" content="为什么不继续用一次性导出" /><meta name="twitter:description" property="og:description" content="为什么不继续用一次性导出" /><link rel="canonical" href="https://exyon.ee/posts/2701d7lxxn/" /><meta property="og:url" content="https://exyon.ee/posts/2701d7lxxn/" /><meta property="og:site_name" content="Exyone’s Blog" /><meta property="og:type" content="article" /><meta property="article:published_time" content="2027-01-01T16:26:51+08:00" /><meta property="article:modified_time" content="2027-01-01T22:10:05+08:00" /><meta name="twitter:card" content="summary" /><meta name="twitter:title" content="通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建" /><meta name="twitter:site" content="@exyone_t3a" /><meta name="google-site-verification" content="kBZNtZYwiUvmQLdeBYw3KVii7WNN8MEFG3yZlizKv08" /> <script type="application/ld+json"> {"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2027-01-01T22:10:05+08:00","datePublished":"2027-01-01T16:26:51+08:00","description":"为什么不继续用一次性导出","headline":"通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建","mainEntityOfPage":{"@type":"WebPage","@id":"https://exyon.ee/posts/2701d7lxxn/"},"url":"https://exyon.ee/posts/2701d7lxxn/"}</script><title>通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建 | Exyone's Blog</title><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-cloud-drizzle' viewBox='0 0 16 16'%3E%3Cpath d='M4.158 12.025a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m6 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m-3.5 1.5a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m6 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 1 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m.747-8.498a5.001 5.001 0 0 0-9.499-1.004A3.5 3.5 0 1 0 3.5 11H13a3 3 0 0 0 .405-5.973M8.5 2a4 4 0 0 1 3.976 3.555.5.5 0 0 0 .5.445H13a2 2 0 0 1 0 4H3.5a2.5 2.5 0 1 1 .605-4.926.5.5 0 0 0 .596-.329A4 4 0 0 1 8.5 2'/%3E%3C/svg%3E"><link rel="apple-touch-icon-precomposed" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-cloud-drizzle' viewBox='0 0 16 16'%3E%3Cpath d='M4.158 12.025a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m6 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m-3.5 1.5a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m6 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 1 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m.747-8.498a5.001 5.001 0 0 0-9.499-1.004A3.5 3.5 0 1 0 3.5 11H13a3 3 0 0 0 .405-5.973M8.5 2a4 4 0 0 1 3.976 3.555.5.5 0 0 0 .5.445H13a2 2 0 0 1 0 4H3.5a2.5 2.5 0 1 1 .605-4.926.5.5 0 0 0 .596-.329A4 4 0 0 1 8.5 2'/%3E%3C/svg%3E"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-cloud-drizzle' viewBox='0 0 16 16'%3E%3Cpath d='M4.158 12.025a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m6 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m-3.5 1.5a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m6 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 1 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m.747-8.498a5.001 5.001 0 0 0-9.499-1.004A3.5 3.5 0 1 0 3.5 11H13a3 3 0 0 0 .405-5.973M8.5 2a4 4 0 0 1 3.976 3.555.5.5 0 0 0 .5.445H13a2 2 0 0 1 0 4H3.5a2.5 2.5 0 1 1 .605-4.926.5.5 0 0 0 .596-.329A4 4 0 0 1 8.5 2'/%3E%3C/svg%3E"><link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-cloud-drizzle' viewBox='0 0 16 16'%3E%3Cpath d='M4.158 12.025a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m6 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m-3.5 1.5a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 0 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m6 0a.5.5 0 0 1 .316.633l-.5 1.5a.5.5 0 1 1-.948-.316l.5-1.5a.5.5 0 0 1 .632-.317m.747-8.498a5.001 5.001 0 0 0-9.499-1.004A3.5 3.5 0 1 0 3.5 11H13a3 3 0 0 0 .405-5.973M8.5 2a4 4 0 0 1 3.976 3.555.5.5 0 0 0 .5.445H13a2 2 0 0 1 0 4H3.5a2.5 2.5 0 1 1 .605-4.926.5.5 0 0 0 .596-.329A4 4 0 0 1 8.5 2'/%3E%3C/svg%3E"><meta name="apple-mobile-web-app-title" content="Exyone's Blog"><meta name="application-name" content="Exyone's Blog"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.loli.net" ><link rel="dns-prefetch" href="https://fonts.loli.net" ><link rel="preconnect" href="https://gstatic.loli.net" crossorigin><link rel="dns-prefetch" href="https://gstatic.loli.net" ><link rel="preconnect" href="https://cdn.jsdelivr.net" ><link rel="dns-prefetch" href="https://cdn.jsdelivr.net" ><link rel="stylesheet" href="/assets/css/jekyll-theme-chirpy.css"><link rel="stylesheet" href="https://fonts.loli.net/css2?family=Lato:wght@300;400&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+Pro:wght@400;600;700;900&display=swap"><link rel="stylesheet" href="https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/font-awesome/7.0.1/css/all.min.css"><link rel="stylesheet" href="/assets/libs/tocbot/tocbot.min.css"><link rel="stylesheet" href="/assets/libs/loading-attribute-polyfill/loading-attribute-polyfill.min.css"><link rel="stylesheet" href="/assets/libs/glightbox/glightbox.min.css"> <script src="/assets/js/dist/theme.min.js"></script> <script defer src="https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/simple-jekyll-search/1.0.3/jekyll-search.min.js"></script> <script defer src="/assets/libs/loading-attribute-polyfill/loading-attribute-polyfill.umd.min.js"></script> <script defer src="/assets/libs/glightbox/glightbox.min.js"></script> <script defer src="/assets/libs/clipboard/clipboard.min.js"></script> <script defer src="/assets/libs/dayjs/dayjs.min.js"></script> <script defer src="/assets/libs/dayjs/locale/zh.js"></script> <script defer src="/assets/libs/dayjs/plugin/relativeTime.js"></script> <script defer src="/assets/libs/dayjs/plugin/localizedFormat.js"></script> <script defer src="/assets/libs/tocbot/tocbot.min.js"></script> <script defer src="/assets/js/dist/post.min.js"></script> <script src="/assets/js/data/mathjax.js"></script> <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script> <script defer src="/app.min.js?baseurl=&register=true" ></script><div class="page-sticker" aria-hidden="true"> <img src="/assets/img/sticker.png" alt="" loading="lazy"></div><body><aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end"><header class="profile-wrapper"> <a href="/" id="avatar" class="rounded-circle"><img src="/assets/img/avatar.png" width="112" height="112" alt="avatar" onerror="this.style.display='none'"></a> <a class="site-title d-block" href="/">Exyone's Blog</a><p class="site-subtitle fst-italic mb-0">行公义，好怜悯；存谦卑的心，与你的神同行 —《圣经·弥迦书》</p></header><nav class="flex-column flex-grow-1 w-100 ps-0"><ul class="nav"><li class="nav-item"> <a href="/" class="nav-link"> <i class="fa-fw fas fa-home"></i> <span>首页</span> </a><li class="nav-item"> <a href="/categories/" class="nav-link"> <i class="fa-fw fas fa-stream"></i> <span>分类</span> </a><li class="nav-item"> <a href="/tags/" class="nav-link"> <i class="fa-fw fas fa-tags"></i> <span>标签</span> </a><li class="nav-item"> <a href="/archives/" class="nav-link"> <i class="fa-fw fas fa-archive"></i> <span>归档</span> </a><li class="nav-item"> <a href="/about/" class="nav-link"> <i class="fa-fw fas fa-info-circle"></i> <span>关于</span> </a><li class="nav-item"> <a href="/links/" class="nav-link"> <i class="fa-fw fas fa-link"></i> <span>友链</span> </a></ul></nav><div class="sidebar-bottom d-flex flex-wrap align-items-center w-100"><div class="btn-group dropup"> <button type="button" class="btn btn-link nav-link" aria-label="Switch Mode" id="mode-toggle" data-bs-toggle="dropdown" ><i class="fa-regular fa-sun" data-theme-mode="light"></i><i class="fa-regular fa-moon" data-theme-mode="dark"></i><i class="fa-solid fa-display" data-theme-mode="system"></i></button><ul class="dropdown-menu rounded-3 mb-1 p-1"><li> <button class="dropdown-item d-flex align-items-center" type="button" data-theme-mode="light"><i class="fa-regular fa-sun" data-theme-mode="light"></i>浅色</button><li> <button class="dropdown-item d-flex align-items-center" type="button" data-theme-mode="dark"><i class="fa-regular fa-moon" data-theme-mode="dark"></i>深色</button><li> <button class="dropdown-item d-flex align-items-center" type="button" data-theme-mode="system"><i class="fa-solid fa-display" data-theme-mode="system"></i>跟随系统</button></ul></div><span class="icon-border"></span> <a href="https://github.com/exyonefs" aria-label="github" target="_blank" rel="noopener noreferrer" > <i class="fab fa-github"></i> </a> <a href="https://codeberg.org/exyone" aria-label="codeberg" target="_blank" rel="noopener noreferrer" > <i class="fas fa-code-branch"></i> </a> <a href="https://twitter.com/exyone_t3a" aria-label="twitter" target="_blank" rel="noopener noreferrer" > <i class="fa-brands fa-x-twitter"></i> </a> <a href="https://exyone.bsky.social" aria-label="bluesky" target="_blank" rel="noopener noreferrer" > <i class="fa-brands fa-bluesky"></i> </a> <a href="https://space.bilibili.com/3706949002595300" aria-label="bilibili" target="_blank" rel="noopener noreferrer" > <i class="fa-brands fa-bilibili"></i> </a> <a href="https://www.youtube.com/@exyone-t3a" aria-label="youtube" target="_blank" rel="noopener noreferrer" > <i class="fa-brands fa-youtube"></i> </a> <a href="https://qm.qq.com/q/57r61ihRMs" aria-label="qq" target="_blank" rel="noopener noreferrer" > <i class="fab fa-qq"></i> </a> <a href="javascript:void(location.href = 'mailto:' + ['exyone.dev','icloud.com'].join('@'))" aria-label="email" > <i class="fas fa-envelope"></i> </a> <a href="/feed.xml" aria-label="rss" > <i class="fas fa-rss"></i> </a></div></aside><div id="main-wrapper" class="d-flex justify-content-center"><div class="container d-flex flex-column px-xxl-5"><header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar"><div id="topbar" class="d-flex align-items-center justify-content-between px-lg-3 h-100" ><nav id="breadcrumb" aria-label="Breadcrumb"> <span> <a href="/">首页</a> </span> <span>通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建</span></nav><button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar"> <i class="fas fa-bars fa-fw"></i> </button><div id="topbar-title"> 文章</div><button type="button" id="search-trigger" class="btn btn-link" aria-label="Search"> <i class="fas fa-search fa-fw"></i> </button> <search id="search" class="align-items-center ms-3 ms-lg-0"> <i class="fas fa-search fa-fw"></i> <input class="form-control" id="search-input" type="search" aria-label="search" autocomplete="off" placeholder="搜索..." > </search> <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">取消</button></div></header><div class="row flex-grow-1"><main aria-label="Main Content" class="col-12 col-lg-11 col-xl-9 px-md-4"><article class="px-1" data-toc="true"><header><h1 data-toc-skip>通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建</h1><div class="post-meta text-muted"> <span> 发表于 <time data-ts="1798792011" data-df="YYYY/MM/DD" data-bs-toggle="tooltip" data-bs-placement="bottom" > 2027/01/01 </time> </span> <span> 更新于 <time data-ts="1798812605" data-df="YYYY/MM/DD" data-bs-toggle="tooltip" data-bs-placement="bottom" > 2027/01/01 </time> </span><div class="d-flex justify-content-between"> <span> 作者 <em> <a href="https://twitter.com/exyone_t3a">exyone</a> </em> </span><div> <span class="readtime" data-bs-toggle="tooltip" data-bs-placement="bottom" title="5276 字" > <em>29 分钟</em>阅读</span></div></div></div></header><div id="toc-bar" class="d-flex align-items-center justify-content-between invisible"> <span class="label text-truncate">通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建</span> <button type="button" class="toc-trigger btn me-1"> <i class="fa-solid fa-list-ul fa-fw"></i> </button></div><button id="toc-solo-trigger" type="button" class="toc-trigger btn btn-outline-secondary btn-sm"> <span class="label ps-2 pe-1">文章内容</span> <i class="fa-solid fa-angle-right fa-fw"></i> </button> <dialog id="toc-popup" class="p-0"><div class="header d-flex flex-row align-items-center justify-content-between"><div class="label text-truncate py-2 ms-4">通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建</div><button id="toc-popup-close" type="button" class="btn-close btn-sm mx-3" aria-label="Close"></button></div><div id="toc-popup-content" class="px-4 py-3 pb-4"></div></dialog><div class="content"><h2 id="为什么不继续用一次性导出"><span class="me-2">为什么不继续用一次性导出</span><a href="#为什么不继续用一次性导出" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><p>静态博客的优势这里不展开。动态博客在内容管理上的便利，恰好是静态博客的短板。常见的动态转静态做法是“一次性导出 → 手动转 Markdown → 提交到仓库”，这条路径有两个问题：</p><ol><li><strong>数据源不唯一</strong>：迁完之后写文章还得回到 Z-BlogPHP，再重新导一次，极其痛苦；<li><strong>格式转化易出错</strong>：Z-BlogPHP 的文章正文被存储为 HTML，交给 Jekyll 也能直接渲染，但难免有些奇怪的解析问题。</ol><p>所以我干脆利用 Z-BlogPHP 的 API，让 Z-BlogPHP 作为博客文章的唯一数据源，Jekyll 每次构建时直接从它的 API 拉取文章正文，直接进行渲染构建。于是就有了这个构建期抓取插件。</p><p>本文记录它的整体设计和几个关键实现，完整代码在文末。</p><h2 id="构建链路"><span class="me-2">构建链路</span><a href="#构建链路" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><p>构建链路长这样：</p><div class="language-plaintext highlighter-rouge"><div class="code-header"> <span data-label-text="Plaintext"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+</pre><td class="rouge-code"><pre>jekyll build（或 OneDev CI 里跑 jekyll build）
+        │
+        ▼
+Jekyll::Generator (priority: highest)
+        │
+        ├─ GET /zb_system/api.php?mod=post&amp;act=list&amp;page=N
+        ├─ GET /zb_system/api.php?mod=category&amp;act=list
+        └─ GET /zb_system/api.php?mod=tag&amp;act=get&amp;id=N
+        │
+        ▼
+HTML → Markdown（Nokogiri 手写渲染器）
+        │
+        ▼
+构造 Jekyll::Document 并 replace site.posts.docs
+        │
+        ▼
+Jekyll 正常渲染、写文件
+</pre></table></code></div></div><p>关键是最后一步：<strong>本地 <code class="language-plaintext highlighter-rouge">_posts/</code> 完全被忽略</strong>，所有文章都来自 Z-BlogPHP。这样“在 Z-BlogPHP 后台写文章 → 触发 CI 构建”就是完整的工作流。</p><h2 id="先处理内网访问与鉴权"><span class="me-2">先处理内网访问与鉴权</span><a href="#先处理内网访问与鉴权" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><p>插件里 API 地址写的是 <code class="language-plaintext highlighter-rouge">http://127.0.0.1:6609/zb_system/api.php</code>，因为我的 <strong>OneDev CI 和 Z-BlogPHP 部署在同一台服务器上</strong>，所以：</p><ul><li>地址用 <code class="language-plaintext highlighter-rouge">127.0.0.1</code> 走本机回环，延迟极低；<li>Z-BlogPHP 的 API 在这种情况下通常可以免鉴权（或只靠内网隔离）。</ul><p>如果 Jekyll 构建机和 Z-BlogPHP 不在同一台机器，需要做两件事：</p><ol><li><strong>换成对外域名</strong>：把 <code class="language-plaintext highlighter-rouge">API_URL</code> 改成实际的 <code class="language-plaintext highlighter-rouge">https://blog.example.com/zb_system/api.php</code>；<li><strong>补上鉴权</strong>：Z-BlogPHP 的 API 一般需要在请求里带上 token / cookie / 签名参数（具体字段以你 Z-BlogPHP 的 <code class="language-plaintext highlighter-rouge">api.php</code> 和对应插件为准）。改造点就在 <code class="language-plaintext highlighter-rouge">Client#perform_request</code> 里，把 token 拼进 query 或塞进 Header 即可，顺便把超时、重试策略调一调。</ol><div class="language-ruby highlighter-rouge"><div class="code-header"> <span data-label-text="Ruby"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre><td class="rouge-code"><pre><span class="n">request</span><span class="p">[</span><span class="s2">"X-Zbp-Token"</span><span class="p">]</span> <span class="o">=</span> <span class="no">ENV</span><span class="p">.</span><span class="nf">fetch</span><span class="p">(</span><span class="s2">"ZBP_API_TOKEN"</span><span class="p">)</span>
+</pre></table></code></div></div><blockquote><p>提醒：跨服务器抓取时，记得给 API 所在域名开启 HTTPS，并限制来源 IP，别把没有鉴权的 API 直接暴露到公网。</p></blockquote><h2 id="api-客户端分页连接复用与失败重试"><span class="me-2">API 客户端：分页、连接复用与失败重试</span><a href="#api-客户端分页连接复用与失败重试" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><p>Z-BlogPHP 的 <code class="language-plaintext highlighter-rouge">mod=post&amp;act=list</code> 是分页返回的，响应大致长这样：</p><div class="language-json highlighter-rouge"><div class="code-header"> <span data-label-text="JSON"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre><span class="p">{</span><span class="w">
+  </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"ID"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nl">"Title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nl">"Content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"pagebar"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"PageAll"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></pre></table></code></div></div><p>客户端要点：</p><ul><li><strong>按 <code class="language-plaintext highlighter-rouge">pagebar.PageAll</code> 停止</strong>，而不是靠“返回空数组”判断，避免边界情况死循环；<li><strong>连接复用</strong>：<code class="language-plaintext highlighter-rouge">Net::HTTP</code> 实例缓存在 <code class="language-plaintext highlighter-rouge">@http</code>，避免每页都 TCP 握手；<li><strong>失败重试一次</strong>：网络抖动时把连接 <code class="language-plaintext highlighter-rouge">finish</code> 掉重来，<code class="language-plaintext highlighter-rouge">ensure</code> 里收尾。</ul><div class="language-ruby highlighter-rouge"><div class="code-header"> <span data-label-text="Ruby"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+</pre><td class="rouge-code"><pre><span class="k">def</span> <span class="nf">fetch_paginated</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span>
+  <span class="n">page</span> <span class="o">=</span> <span class="mi">1</span>
+  <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
+  <span class="kp">loop</span> <span class="k">do</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">request</span><span class="p">(</span><span class="s2">"mod"</span> <span class="o">=&gt;</span> <span class="n">mod</span><span class="p">,</span> <span class="s2">"act"</span> <span class="o">=&gt;</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"page"</span> <span class="o">=&gt;</span> <span class="n">page</span><span class="p">,</span> <span class="s2">"perpage"</span> <span class="o">=&gt;</span> <span class="vi">@per_page</span><span class="p">)[</span><span class="s2">"data"</span><span class="p">]</span> <span class="o">||</span> <span class="p">{}</span>
+    <span class="n">list</span> <span class="o">=</span> <span class="no">Array</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"list"</span><span class="p">])</span>
+    <span class="n">items</span><span class="p">.</span><span class="nf">concat</span><span class="p">(</span><span class="n">list</span><span class="p">)</span>
+    <span class="n">page</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">break</span> <span class="k">if</span> <span class="n">list</span><span class="p">.</span><span class="nf">empty?</span> <span class="o">||</span> <span class="n">page</span> <span class="o">&gt;</span> <span class="n">data</span><span class="p">.</span><span class="nf">dig</span><span class="p">(</span><span class="s2">"pagebar"</span><span class="p">,</span> <span class="s2">"PageAll"</span><span class="p">).</span><span class="nf">to_i</span>
+  <span class="k">end</span>
+  <span class="n">items</span>
+<span class="k">end</span>
+</pre></table></code></div></div><p>标签比较特殊：文章里的 <code class="language-plaintext highlighter-rouge">Tag</code> 字段存的是 <code class="language-plaintext highlighter-rouge">{标签ID}</code> 的引用，需要二次调用 <code class="language-plaintext highlighter-rouge">mod=tag&amp;act=get&amp;id=N</code> 拿别名。这里做了去重和逐个兜底，一个标签拉失败不影响整体构建。</p><h2 id="html--markdown手写渲染器"><span class="me-2">HTML → Markdown：手写渲染器</span><a href="#html--markdown手写渲染器" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><p>Z-BlogPHP 正文是 HTML，Jekyll 原生支持 HTML，但为了排版一致性（尤其是代码块和表格），我用 Nokogiri 写了个渲染器。几个值得说的点：</p><h3 id="块级与行内两套渲染"><span class="me-2">块级与行内两套渲染</span><a href="#块级与行内两套渲染" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3><p><code class="language-plaintext highlighter-rouge">render_block</code> 处理顶层块（<code class="language-plaintext highlighter-rouge">p/h1-6/ul/ol/blockquote/pre/table/div/hr</code>），<code class="language-plaintext highlighter-rouge">render_inline</code> 处理行内（<code class="language-plaintext highlighter-rouge">a/strong/em/code/img/span</code>）。遇到未知元素就递归降级，保证内容不丢。</p><h3 id="代码块识别"><span class="me-2">代码块识别</span><a href="#代码块识别" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3><p>Z-BlogPHP 的代码块一般包在 <code class="language-plaintext highlighter-rouge">&lt;pre&gt;</code> 里，但有的主题会套一层 <code class="language-plaintext highlighter-rouge">&lt;div class="highlight"&gt;</code> 或 <code class="language-plaintext highlighter-rouge">&lt;div class="language-ruby"&gt;</code>。所以 <code class="language-plaintext highlighter-rouge">render_code_block</code> 会：</p><ol><li>优先找 <code class="language-plaintext highlighter-rouge">&lt;code&gt;</code>；<li>从 <code class="language-plaintext highlighter-rouge">class</code> 里解析 <code class="language-plaintext highlighter-rouge">language-xxx</code>；<li><strong>围栏长度自适应</strong>：正文里出现三个反引号时，用四个反引号包裹，避免提前闭合。</ol><div class="language-ruby highlighter-rouge"><div class="code-header"> <span data-label-text="Ruby"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre><td class="rouge-code"><pre><span class="k">def</span> <span class="nf">fenced_code</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span>
+  <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="p">.</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="sr">/\r\n?/</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">).</span><span class="nf">chomp</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+  <span class="n">longest_run</span> <span class="o">=</span> <span class="n">text</span><span class="p">.</span><span class="nf">scan</span><span class="p">(</span><span class="sr">/`+/</span><span class="p">).</span><span class="nf">map</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:length</span><span class="p">).</span><span class="nf">max</span><span class="p">.</span><span class="nf">to_i</span>
+  <span class="n">fence</span> <span class="o">=</span> <span class="s2">"`"</span> <span class="o">*</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="n">longest_run</span> <span class="o">+</span> <span class="mi">1</span><span class="p">].</span><span class="nf">max</span>
+  <span class="s2">"</span><span class="si">#{</span><span class="n">fence</span><span class="si">}#{</span><span class="n">language</span><span class="si">}</span><span class="se">\n</span><span class="si">#{</span><span class="n">text</span><span class="si">}</span><span class="se">\n</span><span class="si">#{</span><span class="n">fence</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">end</span>
+</pre></table></code></div></div><h3 id="表格公式与提示块"><span class="me-2">表格、公式与提示块</span><a href="#表格公式与提示块" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3><p>老博客里常见用 <code class="language-plaintext highlighter-rouge">&lt;table&gt;</code> 做布局的情况，硬转 Markdown 会变成一堆 <code class="language-plaintext highlighter-rouge">| --- |</code> 很丑。所以做了个判断：带 <code class="language-plaintext highlighter-rouge">style</code> 或者 <code class="language-plaintext highlighter-rouge">td/th</code> 上有 <code class="language-plaintext highlighter-rouge">width/vertical-align/padding</code> 的一律原样输出 HTML，其余走 Markdown 表格渲染。</p><p>Z-BlogPHP 用的编辑器（EditorMD 一类）会把数学公式包成 <code class="language-plaintext highlighter-rouge">class="editormd-tex"</code>，识别出来渲染成 <code class="language-plaintext highlighter-rouge">$...$</code> / <code class="language-plaintext highlighter-rouge">$$...$$</code>，并在 front matter 里打一个 <code class="language-plaintext highlighter-rouge">math: true</code>，方便主题决定要不要加载 KaTeX/MathJax。</p><p><code class="language-plaintext highlighter-rouge">&lt;blockquote class="prompt-warning"&gt;</code> 这类会被转成 Markdown 引用 + Kramdown 属性块：</p><div class="language-markdown highlighter-rouge"><div class="code-header"> <span data-label-text="Markdown"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre><td class="rouge-code"><pre><span class="gt">&gt; 内容</span>
+{: .prompt-warning }
+</pre></table></code></div></div><h2 id="注入-jekyll替换-sitepostsdocs"><span class="me-2">注入 Jekyll：替换 <code class="language-plaintext highlighter-rouge">site.posts.docs</code></span><a href="#注入-jekyll替换-sitepostsdocs" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><p>这是整个插件最核心的一步。<code class="language-plaintext highlighter-rouge">Jekyll::Generator</code> 设成 <code class="language-plaintext highlighter-rouge">priority :highest</code>，保证在其它生成器（sitemap、feed 等）之前执行。</p><div class="language-ruby highlighter-rouge"><div class="code-header"> <span data-label-text="Ruby"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre><span class="k">def</span> <span class="nf">generate</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
+  <span class="n">remote</span> <span class="o">=</span> <span class="no">Client</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="o">...</span><span class="p">).</span><span class="nf">fetch</span>
+  <span class="n">documents</span> <span class="o">=</span> <span class="n">remote</span><span class="p">[</span><span class="ss">:posts</span><span class="p">].</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="nb">p</span><span class="o">|</span> <span class="n">build_document</span><span class="p">(</span><span class="o">...</span><span class="p">)</span> <span class="p">}</span>
+
+  <span class="c1"># Z-BlogPHP 是唯一数据源：忽略本地 _posts</span>
+  <span class="n">site</span><span class="p">.</span><span class="nf">posts</span><span class="p">.</span><span class="nf">docs</span><span class="p">.</span><span class="nf">replace</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
+  <span class="n">site</span><span class="p">.</span><span class="nf">posts</span><span class="p">.</span><span class="nf">docs</span><span class="p">.</span><span class="nf">sort!</span>
+<span class="k">end</span>
+</pre></table></code></div></div><p><code class="language-plaintext highlighter-rouge">build_document</code> 用 <code class="language-plaintext highlighter-rouge">Jekyll::Document.new</code> 手动构造文档，然后挨个补全 Jekyll 内部依赖的字段：</p><div class="language-ruby highlighter-rouge"><div class="code-header"> <span data-label-text="Ruby"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre><td class="rouge-code"><pre><span class="n">document</span> <span class="o">=</span> <span class="no">Jekyll</span><span class="o">::</span><span class="no">Document</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="ss">site: </span><span class="n">site</span><span class="p">,</span> <span class="ss">collection: </span><span class="n">site</span><span class="p">.</span><span class="nf">posts</span><span class="p">)</span>
+<span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:merge_defaults</span><span class="p">)</span>
+<span class="n">document</span><span class="p">.</span><span class="nf">merge_data!</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">document</span><span class="p">.</span><span class="nf">content</span> <span class="o">=</span> <span class="n">body</span>
+<span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:populate_title</span><span class="p">)</span>
+<span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:populate_categories</span><span class="p">)</span>
+<span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:populate_tags</span><span class="p">)</span>
+<span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:generate_excerpt</span><span class="p">)</span>
+</pre></table></code></div></div><p><code class="language-plaintext highlighter-rouge">populate_*</code> 这些方法是 Jekyll 内部私有方法，手动构造 Document 时不会自动调用，所以用 <code class="language-plaintext highlighter-rouge">send</code> 显式补一遍——否则后面 Liquid 模板里访问 <code class="language-plaintext highlighter-rouge">post.categories</code>、<code class="language-plaintext highlighter-rouge">post.excerpt</code> 会报错。这是这类插件的常见坑。</p><h2 id="字段映射与日期"><span class="me-2">字段映射与日期</span><a href="#字段映射与日期" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><div class="table-wrapper"><table><thead><tr><th>Z-BlogPHP 字段<th>Jekyll front matter<th>说明<tbody><tr><td><code class="language-plaintext highlighter-rouge">Title</code><td><code class="language-plaintext highlighter-rouge">title</code><td>做<code class="language-plaintext highlighter-rouge">CGI.unescapeHTML</code><tr><td><code class="language-plaintext highlighter-rouge">Alias</code><td><code class="language-plaintext highlighter-rouge">slug</code><td>空则回退<code class="language-plaintext highlighter-rouge">post-ID</code>；用<code class="language-plaintext highlighter-rouge">used_slugs</code>处理冲突<tr><td><code class="language-plaintext highlighter-rouge">CateID</code><td><code class="language-plaintext highlighter-rouge">categories</code><td>用<code class="language-plaintext highlighter-rouge">category</code>的<code class="language-plaintext highlighter-rouge">Alias</code>或<code class="language-plaintext highlighter-rouge">category-ID</code><tr><td><code class="language-plaintext highlighter-rouge">Tag</code>(<code class="language-plaintext highlighter-rouge">{id}</code>)<td><code class="language-plaintext highlighter-rouge">tags</code><td>二次解析成 tag 的别名 slug<tr><td><code class="language-plaintext highlighter-rouge">PostTime</code><td><code class="language-plaintext highlighter-rouge">date</code><td>秒级时间戳，<code class="language-plaintext highlighter-rouge">Time.at(ts).utc.iso8601</code><tr><td><code class="language-plaintext highlighter-rouge">UpdateTime</code><td><code class="language-plaintext highlighter-rouge">last_modified_at</code><td>比<code class="language-plaintext highlighter-rouge">PostTime</code>大时才写<tr><td><code class="language-plaintext highlighter-rouge">IsTop</code><td><code class="language-plaintext highlighter-rouge">pin</code><td><code class="language-plaintext highlighter-rouge">1</code>时置<code class="language-plaintext highlighter-rouge">true</code><tr><td>正文含<code class="language-plaintext highlighter-rouge">$$</code><td><code class="language-plaintext highlighter-rouge">math</code><td><code class="language-plaintext highlighter-rouge">true</code></table></div><p>Date 用的是 <code class="language-plaintext highlighter-rouge">Time.at(ts).utc.iso8601</code>。如果你的站点时区是 <code class="language-plaintext highlighter-rouge">Asia/Shanghai</code>，Jekyll 会照常按 ISO8601 解析，显示时会按站点时区格式化，一般不会有问题；但如果你发现构建出来的日期“偏移了一天”，检查一下 <code class="language-plaintext highlighter-rouge">_config.yml</code> 里的 <code class="language-plaintext highlighter-rouge">timezone</code> 配置。</p><h2 id="liquid-保护"><span class="me-2">Liquid 保护</span><a href="#liquid-保护" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><p>这是另一个隐藏坑：<strong>文章正文里的 <code class="language-plaintext highlighter-rouge">{{</code>、<code class="language-plaintext highlighter-rouge">{%</code> 会被 Liquid 当成模板语法执行</strong>。博客里一旦写了几行 Go 模板或者 Hugo 代码示例，构建立刻崩溃。</p><p>解决思路是让这些字符“以字面量形式通过 Liquid”：</p><div class="language-ruby highlighter-rouge"><div class="code-header"> <span data-label-text="Ruby"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre><td class="rouge-code"><pre><span class="k">def</span> <span class="nf">protect_liquid</span><span class="p">(</span><span class="n">markdown</span><span class="p">)</span>
+  <span class="n">markdown</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"{{"</span><span class="p">,</span> <span class="s1">'{{ "{{" }}'</span><span class="p">).</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"{%"</span><span class="p">,</span> <span class="s1">'{{ "{%" }}'</span><span class="p">)</span>
+<span class="k">end</span>
+</pre></table></code></div></div><p>用 <code class="language-plaintext highlighter-rouge">{{ "{{" }}</code> 让 Liquid 输出一个 <code class="language-plaintext highlighter-rouge">{{</code>，这样正文里无论写什么模板片段都能原样呈现。代价是如果正文里恰好含 <code class="language-plaintext highlighter-rouge">{{ "{{" }}</code> 这种字面序列会被误处理——实际博客里基本不会遇到。</p><h2 id="slug-冲突"><span class="me-2">Slug 冲突</span><a href="#slug-冲突" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><p><code class="language-plaintext highlighter-rouge">Slug</code> 在 Z-BlogPHP 中叫 <code class="language-plaintext highlighter-rouge">Alias</code>，可能为空也可能重复。<code class="language-plaintext highlighter-rouge">unique_slug</code> 的策略是：</p><ul><li>正常：直接用 slug；<li>冲突：拼上文章 ID；<li>再冲突：拼上 ID + 序号。</ul><p>足够稳妥。</p><h2 id="已知边界与踩坑"><span class="me-2">已知边界与踩坑</span><a href="#已知边界与踩坑" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><ol><li><strong>单数据源意味着本地 <code class="language-plaintext highlighter-rouge">_posts/</code> 会被清空</strong>。CI 里不要把文章写进 <code class="language-plaintext highlighter-rouge">_posts/</code>，那是构建产物。想加“草稿”的话，往 Z-BlogPHP 里加草稿状态，别在 Jekyll 侧开小灶。<li><strong>构建时间</strong>：文章多了以后 API 拉取会变慢，可以加一层构建缓存（按 <code class="language-plaintext highlighter-rouge">UpdateTime</code> 缓存 Markdown 结果），或者本地跑时用环境变量控制“只拉最近 N 篇”。<li><strong>API 权限</strong>：Z-BlogPHP 默认可能没开 <code class="language-plaintext highlighter-rouge">post/list</code> 之类的接口，先去 <code class="language-plaintext highlighter-rouge">zb_system/api.php</code> 或对应 API 插件里确认。返回 <code class="language-plaintext highlighter-rouge">code</code> 非 0 时插件会抛异常，CI 日志里能看到具体 <code class="language-plaintext highlighter-rouge">message</code>。<li><strong>HTML 转义</strong>：正文来自 Z-BlogPHP 时可能已经做了实体转义（<code class="language-plaintext highlighter-rouge">&amp;amp;</code> 之类），插件里第一行就 <code class="language-plaintext highlighter-rouge">CGI.unescapeHTML</code> 一次，避免二次转义。<li><strong>图片路径</strong>：Z-BlogPHP 的图片可能是相对路径或 <code class="language-plaintext highlighter-rouge">?attachment=</code> 形式，Markdown 渲染后 Jekyll 不一定能处理。要么在转换阶段重写图片 URL 到 CDN/静态目录，要么在 Nginx 侧做反向代理。<li><strong><code class="language-plaintext highlighter-rouge">document.send(:...)</code> 依赖 Jekyll 内部 API</strong>：升级 Jekyll 大版本时这些私有方法可能变，插件失败时优先查这里。<li><strong>跨服务器场景务必加鉴权 + HTTPS</strong>：如果 API 对公网开放，务必在 Z-BlogPHP 侧限制来源 IP，或用 token 做请求签名。</ol><h2 id="接入方式"><span class="me-2">接入方式</span><a href="#接入方式" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><ol><li>把插件文件放到 <code class="language-plaintext highlighter-rouge">_plugins/build-fetch-posts.rb</code>（或做成 gem 放进 <code class="language-plaintext highlighter-rouge">Gemfile</code>）；<li>修改 <code class="language-plaintext highlighter-rouge">API_URL</code> 为你的 Z-BlogPHP API 地址；<li>跨服务器场景下在 <code class="language-plaintext highlighter-rouge">Client#perform_request</code> 里补上 token；<li>在 <code class="language-plaintext highlighter-rouge">Gemfile</code> 里加上 <code class="language-plaintext highlighter-rouge">nokogiri</code>；<li>运行 <code class="language-plaintext highlighter-rouge">bundle exec jekyll build</code>，观察日志里的 <code class="language-plaintext highlighter-rouge">loaded N remote posts</code>。</ol><p>如果 CI 里跑的是 OneDev + Docker，记得让构建容器的网络能访问到 Z-BlogPHP 所在主机（内网场景通常直接 <code class="language-plaintext highlighter-rouge">--network host</code> 或同机部署即可）。</p><h2 id="完整的插件代码"><span class="me-2">完整的插件代码</span><a href="#完整的插件代码" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><div class="language-ruby highlighter-rouge"><div class="code-header"> <span data-label-text="Ruby"><i class="fas fa-code fa-fw small"></i></span> <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521
+522
+523
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+581
+582
+583
+584
+585
+586
+587
+588
+589
+590
+591
+592
+593
+594
+595
+596
+597
+598
+599
+600
+601
+602
+603
+604
+605
+606
+607
+608
+609
+610
+611
+612
+613
+614
+615
+616
+617
+618
+619
+620
+621
+622
+623
+624
+625
+626
+627
+628
+629
+630
+631
+632
+633
+634
+635
+636
+637
+638
+639
+640
+641
+642
+643
+644
+645
+646
+647
+648
+649
+650
+651
+652
+653
+654
+655
+656
+657
+658
+659
+660
+661
+662
+663
+664
+665
+666
+667
+668
+669
+670
+671
+672
+673
+674
+675
+676
+677
+678
+679
+680
+681
+682
+683
+684
+685
+686
+687
+688
+689
+690
+691
+692
+693
+694
+695
+696
+697
+698
+699
+700
+701
+702
+703
+704
+705
+706
+707
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718
+719
+720
+721
+722
+723
+724
+725
+726
+727
+728
+729
+730
+731
+732
+733
+734
+735
+736
+737
+738
+739
+740
+741
+742
+743
+744
+745
+746
+747
+748
+749
+750
+751
+752
+753
+754
+755
+756
+757
+758
+759
+760
+761
+762
+763
+764
+765
+766
+767
+768
+769
+770
+771
+772
+773
+774
+775
+776
+777
+778
+779
+780
+781
+782
+783
+784
+785
+786
+787
+788
+789
+790
+791
+792
+793
+794
+795
+796
+797
+798
+</pre><td class="rouge-code"><pre><span class="c1"># frozen_string_literal: true</span>
+
+<span class="nb">require</span> <span class="s2">"cgi"</span>
+<span class="nb">require</span> <span class="s2">"json"</span>
+<span class="nb">require</span> <span class="s2">"net/http"</span>
+<span class="nb">require</span> <span class="s2">"time"</span>
+<span class="nb">require</span> <span class="s2">"uri"</span>
+
+<span class="nb">require</span> <span class="s2">"nokogiri"</span>
+
+<span class="k">module</span> <span class="nn">ZbpPosts</span>
+  <span class="k">module</span> <span class="nn">BuildFetcher</span>
+    <span class="no">API_URL</span> <span class="o">=</span> <span class="s2">"http://127.0.0.1:6609/zb_system/api.php"</span>
+    <span class="no">PER_PAGE</span> <span class="o">=</span> <span class="mi">50</span>
+    <span class="no">TIMEOUT</span> <span class="o">=</span> <span class="mi">15</span>
+    <span class="no">MAX_REQUEST_ATTEMPTS</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="no">MAX_PAGES</span> <span class="o">=</span> <span class="mi">10_000</span>
+    <span class="no">TAG_FETCH_CONCURRENCY</span> <span class="o">=</span> <span class="mi">8</span>
+
+    <span class="kp">module_function</span>
+
+    <span class="k">def</span> <span class="nf">slugify</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">fallback</span><span class="p">)</span>
+      <span class="n">source</span> <span class="o">=</span> <span class="n">value</span><span class="p">.</span><span class="nf">to_s</span>
+                    <span class="p">.</span><span class="nf">encode</span><span class="p">(</span><span class="s2">"UTF-8"</span><span class="p">,</span> <span class="ss">invalid: :replace</span><span class="p">,</span> <span class="ss">undef: :replace</span><span class="p">,</span> <span class="ss">replace: </span><span class="s2">""</span><span class="p">)</span>
+                    <span class="p">.</span><span class="nf">scrub</span>
+      <span class="n">slug</span> <span class="o">=</span> <span class="n">source</span><span class="p">.</span><span class="nf">unicode_normalize</span><span class="p">(</span><span class="ss">:nfkd</span><span class="p">)</span>
+                   <span class="p">.</span><span class="nf">encode</span><span class="p">(</span><span class="s2">"ASCII"</span><span class="p">,</span> <span class="ss">invalid: :replace</span><span class="p">,</span> <span class="ss">undef: :replace</span><span class="p">,</span> <span class="ss">replace: </span><span class="s2">""</span><span class="p">)</span>
+                   <span class="p">.</span><span class="nf">downcase</span>
+                   <span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="sr">/[^a-z0-9]+/</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span>
+                   <span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="sr">/\A-+|-+\z/</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+      <span class="n">slug</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="n">fallback</span><span class="p">.</span><span class="nf">to_s</span> <span class="p">:</span> <span class="n">slug</span>
+    <span class="k">end</span>
+
+    <span class="k">def</span> <span class="nf">extract_tag_ids</span><span class="p">(</span><span class="n">tag_field</span><span class="p">)</span>
+      <span class="n">tag_field</span><span class="p">.</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">scan</span><span class="p">(</span><span class="sr">/\{(\d+)\}/</span><span class="p">).</span><span class="nf">flatten</span>
+    <span class="k">end</span>
+
+    <span class="k">class</span> <span class="nc">ApiError</span> <span class="o">&lt;</span> <span class="no">StandardError</span><span class="p">;</span> <span class="k">end</span>
+
+    <span class="k">class</span> <span class="nc">ApiClient</span>
+      <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="n">api_url</span><span class="p">:,</span> <span class="n">per_page</span><span class="p">:,</span> <span class="n">timeout</span><span class="p">:)</span>
+        <span class="vi">@api_uri</span> <span class="o">=</span> <span class="no">URI</span><span class="p">(</span><span class="n">api_url</span><span class="p">)</span>
+        <span class="vi">@per_page</span> <span class="o">=</span> <span class="n">per_page</span>
+        <span class="vi">@timeout</span> <span class="o">=</span> <span class="n">timeout</span>
+        <span class="vi">@http</span> <span class="o">=</span> <span class="kp">nil</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">fetch_posts</span>
+        <span class="n">fetch_paginated</span><span class="p">(</span><span class="s2">"post"</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">fetch_categories</span>
+        <span class="n">fetch_indexed</span><span class="p">(</span><span class="s2">"category"</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">fetch_tags_list</span>
+        <span class="n">fetch_indexed</span><span class="p">(</span><span class="s2">"tag"</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">fetch_tag</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">request</span><span class="p">(</span><span class="s2">"mod"</span> <span class="o">=&gt;</span> <span class="s2">"tag"</span><span class="p">,</span> <span class="s2">"act"</span> <span class="o">=&gt;</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"id"</span> <span class="o">=&gt;</span> <span class="nb">id</span><span class="p">)</span>
+        <span class="n">tag</span> <span class="o">=</span> <span class="n">hash_or_empty</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"data"</span><span class="p">])[</span><span class="s2">"tag"</span><span class="p">]</span>
+        <span class="n">tag</span><span class="p">.</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Hash</span><span class="p">)</span> <span class="p">?</span> <span class="n">tag</span> <span class="p">:</span> <span class="kp">nil</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">close</span>
+        <span class="vi">@http</span><span class="p">.</span><span class="nf">finish</span> <span class="k">if</span> <span class="vi">@http</span><span class="o">&amp;</span><span class="p">.</span><span class="nf">started?</span>
+      <span class="k">rescue</span> <span class="no">StandardError</span>
+        <span class="kp">nil</span>
+      <span class="k">ensure</span>
+        <span class="vi">@http</span> <span class="o">=</span> <span class="kp">nil</span>
+      <span class="k">end</span>
+
+      <span class="kp">private</span>
+
+      <span class="k">def</span> <span class="nf">fetch_indexed</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span>
+        <span class="n">fetch_paginated</span><span class="p">(</span><span class="n">mod</span><span class="p">).</span><span class="nf">each_with_object</span><span class="p">({})</span> <span class="k">do</span> <span class="o">|</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="o">|</span>
+          <span class="nb">id</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">].</span><span class="nf">to_s</span>
+          <span class="k">next</span> <span class="k">if</span> <span class="nb">id</span><span class="p">.</span><span class="nf">empty?</span>
+
+          <span class="n">index</span><span class="p">[</span><span class="nb">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">item</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">fetch_paginated</span><span class="p">(</span><span class="n">mod</span><span class="p">)</span>
+        <span class="n">page</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="kp">loop</span> <span class="k">do</span>
+          <span class="n">payload</span> <span class="o">=</span> <span class="n">request</span><span class="p">(</span><span class="s2">"mod"</span> <span class="o">=&gt;</span> <span class="n">mod</span><span class="p">,</span> <span class="s2">"act"</span> <span class="o">=&gt;</span> <span class="s2">"list"</span><span class="p">,</span> <span class="s2">"page"</span> <span class="o">=&gt;</span> <span class="n">page</span><span class="p">,</span> <span class="s2">"perpage"</span> <span class="o">=&gt;</span> <span class="vi">@per_page</span><span class="p">)</span>
+          <span class="n">data</span> <span class="o">=</span> <span class="n">hash_or_empty</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">"data"</span><span class="p">])</span>
+          <span class="n">list</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"list"</span><span class="p">].</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Array</span><span class="p">)</span> <span class="p">?</span> <span class="n">data</span><span class="p">[</span><span class="s2">"list"</span><span class="p">]</span> <span class="p">:</span> <span class="p">[]</span>
+          <span class="n">items</span><span class="p">.</span><span class="nf">concat</span><span class="p">(</span><span class="n">list</span><span class="p">.</span><span class="nf">select</span> <span class="p">{</span> <span class="o">|</span><span class="n">item</span><span class="o">|</span> <span class="n">item</span><span class="p">.</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Hash</span><span class="p">)</span> <span class="p">})</span>
+
+          <span class="n">total_pages</span> <span class="o">=</span> <span class="n">pagination_total_pages</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+          <span class="k">break</span> <span class="k">if</span> <span class="n">list</span><span class="p">.</span><span class="nf">empty?</span> <span class="o">||</span> <span class="n">page</span> <span class="o">&gt;=</span> <span class="n">total_pages</span> <span class="o">||</span> <span class="n">page</span> <span class="o">&gt;=</span> <span class="no">MAX_PAGES</span>
+
+          <span class="n">page</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">end</span>
+
+        <span class="n">items</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">pagination_total_pages</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">pagebar</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"pagebar"</span><span class="p">]</span>
+        <span class="k">return</span> <span class="mi">0</span> <span class="k">unless</span> <span class="n">pagebar</span><span class="p">.</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Hash</span><span class="p">)</span>
+
+        <span class="n">pagebar</span><span class="p">[</span><span class="s2">"PageAll"</span><span class="p">].</span><span class="nf">to_i</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">hash_or_empty</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="n">value</span><span class="p">.</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Hash</span><span class="p">)</span> <span class="p">?</span> <span class="n">value</span> <span class="p">:</span> <span class="p">{}</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">request</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+        <span class="n">attempt</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">begin</span>
+          <span class="n">attempt</span> <span class="o">+=</span> <span class="mi">1</span>
+          <span class="n">payload</span> <span class="o">=</span> <span class="n">parse_response</span><span class="p">(</span><span class="n">perform_request</span><span class="p">(</span><span class="n">params</span><span class="p">))</span>
+          <span class="n">code</span> <span class="o">=</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"code"</span><span class="p">].</span><span class="nf">to_i</span>
+          <span class="k">return</span> <span class="n">payload</span> <span class="k">if</span> <span class="n">code</span><span class="p">.</span><span class="nf">zero?</span> <span class="o">||</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">200</span>
+
+          <span class="k">raise</span> <span class="no">ApiError</span><span class="p">,</span> <span class="s2">"Z-Blog API error (code=</span><span class="si">#{</span><span class="n">payload</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span><span class="si">}</span><span class="s2">): </span><span class="si">#{</span><span class="n">payload</span><span class="p">[</span><span class="s2">"message"</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">rescue</span> <span class="no">ApiError</span>
+          <span class="k">raise</span>
+        <span class="k">rescue</span> <span class="no">StandardError</span> <span class="o">=&gt;</span> <span class="n">e</span>
+          <span class="n">close</span>
+          <span class="k">retry</span> <span class="k">if</span> <span class="n">attempt</span> <span class="o">&lt;</span> <span class="no">MAX_REQUEST_ATTEMPTS</span>
+
+          <span class="k">raise</span> <span class="no">ApiError</span><span class="p">,</span> <span class="s2">"Z-Blog API request failed: </span><span class="si">#{</span><span class="n">e</span><span class="p">.</span><span class="nf">message</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">perform_request</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+        <span class="n">uri</span> <span class="o">=</span> <span class="vi">@api_uri</span><span class="p">.</span><span class="nf">dup</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="no">URI</span><span class="p">.</span><span class="nf">encode_www_form</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+        <span class="n">uri</span><span class="p">.</span><span class="nf">query</span> <span class="o">=</span> <span class="p">[</span><span class="n">uri</span><span class="p">.</span><span class="nf">query</span><span class="p">,</span> <span class="n">query</span><span class="p">].</span><span class="nf">compact</span><span class="p">.</span><span class="nf">reject</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:empty?</span><span class="p">).</span><span class="nf">join</span><span class="p">(</span><span class="s2">"&amp;"</span><span class="p">)</span>
+
+        <span class="n">http_request</span> <span class="o">=</span> <span class="no">Net</span><span class="o">::</span><span class="no">HTTP</span><span class="o">::</span><span class="no">Get</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">uri</span><span class="p">.</span><span class="nf">request_uri</span><span class="p">)</span>
+        <span class="n">http_request</span><span class="p">[</span><span class="s2">"Accept"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"application/json"</span>
+        <span class="n">http_request</span><span class="p">[</span><span class="s2">"User-Agent"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"exyone-jekyll-build-fetcher/1.0"</span>
+        <span class="n">connection</span><span class="p">.</span><span class="nf">request</span><span class="p">(</span><span class="n">http_request</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">connection</span>
+        <span class="k">return</span> <span class="vi">@http</span> <span class="k">if</span> <span class="vi">@http</span><span class="o">&amp;</span><span class="p">.</span><span class="nf">started?</span>
+
+        <span class="n">http</span> <span class="o">=</span> <span class="no">Net</span><span class="o">::</span><span class="no">HTTP</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="vi">@api_uri</span><span class="p">.</span><span class="nf">host</span><span class="p">,</span> <span class="vi">@api_uri</span><span class="p">.</span><span class="nf">port</span><span class="p">)</span>
+        <span class="n">http</span><span class="p">.</span><span class="nf">use_ssl</span> <span class="o">=</span> <span class="vi">@api_uri</span><span class="p">.</span><span class="nf">scheme</span> <span class="o">==</span> <span class="s2">"https"</span>
+        <span class="n">http</span><span class="p">.</span><span class="nf">open_timeout</span> <span class="o">=</span> <span class="vi">@timeout</span>
+        <span class="n">http</span><span class="p">.</span><span class="nf">read_timeout</span> <span class="o">=</span> <span class="vi">@timeout</span>
+        <span class="n">http</span><span class="p">.</span><span class="nf">write_timeout</span> <span class="o">=</span> <span class="vi">@timeout</span> <span class="k">if</span> <span class="n">http</span><span class="p">.</span><span class="nf">respond_to?</span><span class="p">(</span><span class="ss">:write_timeout</span><span class="o">=</span><span class="p">)</span>
+        <span class="n">http</span><span class="p">.</span><span class="nf">start</span>
+        <span class="vi">@http</span> <span class="o">=</span> <span class="n">http</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">parse_response</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+        <span class="k">unless</span> <span class="n">response</span><span class="p">.</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Net</span><span class="o">::</span><span class="no">HTTPSuccess</span><span class="p">)</span>
+          <span class="n">message</span> <span class="o">=</span> <span class="s2">"HTTP </span><span class="si">#{</span><span class="n">response</span><span class="p">.</span><span class="nf">code</span><span class="si">}</span><span class="s2"> </span><span class="si">#{</span><span class="n">response</span><span class="p">.</span><span class="nf">message</span><span class="si">}</span><span class="s2">"</span>
+          <span class="k">raise</span> <span class="no">ApiError</span><span class="p">,</span> <span class="n">message</span> <span class="k">if</span> <span class="n">response</span><span class="p">.</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Net</span><span class="o">::</span><span class="no">HTTPClientError</span><span class="p">)</span>
+
+          <span class="k">raise</span> <span class="n">message</span>
+        <span class="k">end</span>
+
+        <span class="n">payload</span> <span class="o">=</span> <span class="no">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="nf">body</span><span class="p">.</span><span class="nf">to_s</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="s2">"invalid JSON response: expected an object"</span> <span class="k">unless</span> <span class="n">payload</span><span class="p">.</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Hash</span><span class="p">)</span>
+
+        <span class="n">payload</span>
+      <span class="k">rescue</span> <span class="no">JSON</span><span class="o">::</span><span class="no">ParserError</span> <span class="o">=&gt;</span> <span class="n">e</span>
+        <span class="k">raise</span> <span class="s2">"invalid JSON response: </span><span class="si">#{</span><span class="n">e</span><span class="p">.</span><span class="nf">message</span><span class="si">}</span><span class="s2">"</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+
+    <span class="k">def</span> <span class="nf">fetch_remote</span><span class="p">(</span><span class="ss">api_url: </span><span class="no">API_URL</span><span class="p">,</span> <span class="ss">per_page: </span><span class="no">PER_PAGE</span><span class="p">,</span> <span class="ss">timeout: </span><span class="no">TIMEOUT</span><span class="p">)</span>
+      <span class="n">options</span> <span class="o">=</span> <span class="p">{</span> <span class="ss">api_url: </span><span class="n">api_url</span><span class="p">,</span> <span class="ss">per_page: </span><span class="n">per_page</span><span class="p">,</span> <span class="ss">timeout: </span><span class="n">timeout</span> <span class="p">}</span>
+      <span class="n">started_at</span> <span class="o">=</span> <span class="no">Process</span><span class="p">.</span><span class="nf">clock_gettime</span><span class="p">(</span><span class="no">Process</span><span class="o">::</span><span class="no">CLOCK_MONOTONIC</span><span class="p">)</span>
+
+      <span class="n">posts</span><span class="p">,</span> <span class="n">categories</span><span class="p">,</span> <span class="n">listed_tags</span> <span class="o">=</span> <span class="n">parallel_tasks</span><span class="p">(</span>
+        <span class="n">options</span><span class="p">,</span>
+        <span class="o">-&gt;</span><span class="p">(</span><span class="n">client</span><span class="p">)</span> <span class="p">{</span> <span class="n">client</span><span class="p">.</span><span class="nf">fetch_posts</span> <span class="p">},</span>
+        <span class="o">-&gt;</span><span class="p">(</span><span class="n">client</span><span class="p">)</span> <span class="p">{</span> <span class="n">client</span><span class="p">.</span><span class="nf">fetch_categories</span> <span class="p">},</span>
+        <span class="o">-&gt;</span><span class="p">(</span><span class="n">client</span><span class="p">)</span> <span class="p">{</span> <span class="n">fetch_tags_safely</span><span class="p">(</span><span class="n">client</span><span class="p">)</span> <span class="p">}</span>
+      <span class="p">)</span>
+      <span class="n">tags</span> <span class="o">=</span> <span class="n">resolve_tags</span><span class="p">(</span><span class="n">posts</span><span class="p">,</span> <span class="n">listed_tags</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+
+      <span class="n">elapsed</span> <span class="o">=</span> <span class="no">Process</span><span class="p">.</span><span class="nf">clock_gettime</span><span class="p">(</span><span class="no">Process</span><span class="o">::</span><span class="no">CLOCK_MONOTONIC</span><span class="p">)</span> <span class="o">-</span> <span class="n">started_at</span>
+      <span class="no">Jekyll</span><span class="p">.</span><span class="nf">logger</span><span class="p">.</span><span class="nf">info</span> <span class="s2">"Z-Blog:"</span><span class="p">,</span> <span class="nb">format</span><span class="p">(</span>
+        <span class="s2">"fetched %d posts, %d categories, %d tags in %.2fs"</span><span class="p">,</span>
+        <span class="n">posts</span><span class="p">.</span><span class="nf">length</span><span class="p">,</span> <span class="n">categories</span><span class="p">.</span><span class="nf">length</span><span class="p">,</span> <span class="n">tags</span><span class="p">.</span><span class="nf">length</span><span class="p">,</span> <span class="n">elapsed</span>
+      <span class="p">)</span>
+
+      <span class="p">{</span> <span class="ss">posts: </span><span class="n">posts</span><span class="p">,</span> <span class="ss">categories: </span><span class="n">categories</span><span class="p">,</span> <span class="ss">tags: </span><span class="n">tags</span> <span class="p">}</span>
+    <span class="k">end</span>
+
+    <span class="k">def</span> <span class="nf">fetch_tags_safely</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+      <span class="n">client</span><span class="p">.</span><span class="nf">fetch_tags_list</span>
+    <span class="k">rescue</span> <span class="no">StandardError</span> <span class="o">=&gt;</span> <span class="n">e</span>
+      <span class="no">Jekyll</span><span class="p">.</span><span class="nf">logger</span><span class="p">.</span><span class="nf">warn</span> <span class="s2">"Z-Blog:"</span><span class="p">,</span> <span class="s2">"failed to list tags: </span><span class="si">#{</span><span class="n">e</span><span class="p">.</span><span class="nf">message</span><span class="si">}</span><span class="s2">"</span>
+      <span class="p">{}</span>
+    <span class="k">end</span>
+
+    <span class="k">def</span> <span class="nf">resolve_tags</span><span class="p">(</span><span class="n">posts</span><span class="p">,</span> <span class="n">listed_tags</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+      <span class="n">missing_ids</span> <span class="o">=</span> <span class="n">posts</span><span class="p">.</span><span class="nf">flat_map</span> <span class="p">{</span> <span class="o">|</span><span class="n">post</span><span class="o">|</span> <span class="n">extract_tag_ids</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="s2">"Tag"</span><span class="p">])</span> <span class="p">}.</span><span class="nf">uniq</span>
+                          <span class="p">.</span><span class="nf">reject</span> <span class="p">{</span> <span class="o">|</span><span class="nb">id</span><span class="o">|</span> <span class="n">listed_tags</span><span class="p">.</span><span class="nf">key?</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span> <span class="p">}</span>
+      <span class="k">return</span> <span class="n">listed_tags</span> <span class="k">if</span> <span class="n">missing_ids</span><span class="p">.</span><span class="nf">empty?</span>
+
+      <span class="n">listed_tags</span><span class="p">.</span><span class="nf">merge</span><span class="p">(</span><span class="n">fetch_tags_by_ids</span><span class="p">(</span><span class="n">missing_ids</span><span class="p">,</span> <span class="n">options</span><span class="p">))</span>
+    <span class="k">end</span>
+
+    <span class="k">def</span> <span class="nf">parallel_tasks</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="o">*</span><span class="n">tasks</span><span class="p">)</span>
+      <span class="n">threads</span> <span class="o">=</span> <span class="n">tasks</span><span class="p">.</span><span class="nf">map</span> <span class="k">do</span> <span class="o">|</span><span class="n">task</span><span class="o">|</span>
+        <span class="no">Thread</span><span class="p">.</span><span class="nf">new</span> <span class="k">do</span>
+          <span class="no">Thread</span><span class="p">.</span><span class="nf">current</span><span class="p">.</span><span class="nf">report_on_exception</span> <span class="o">=</span> <span class="kp">false</span>
+          <span class="n">client</span> <span class="o">=</span> <span class="no">ApiClient</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="o">**</span><span class="n">options</span><span class="p">)</span>
+          <span class="k">begin</span>
+            <span class="n">task</span><span class="p">.</span><span class="nf">call</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+          <span class="k">ensure</span>
+            <span class="n">client</span><span class="p">.</span><span class="nf">close</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+      <span class="n">failure</span> <span class="o">=</span> <span class="kp">nil</span>
+      <span class="n">threads</span><span class="p">.</span><span class="nf">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">thread</span><span class="o">|</span>
+        <span class="k">begin</span>
+          <span class="n">results</span> <span class="o">&lt;&lt;</span> <span class="n">thread</span><span class="p">.</span><span class="nf">value</span>
+        <span class="k">rescue</span> <span class="no">StandardError</span> <span class="o">=&gt;</span> <span class="n">e</span>
+          <span class="n">failure</span> <span class="o">||=</span> <span class="n">e</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+      <span class="k">raise</span> <span class="n">failure</span> <span class="k">if</span> <span class="n">failure</span>
+
+      <span class="n">results</span>
+    <span class="k">end</span>
+
+    <span class="k">def</span> <span class="nf">fetch_tags_by_ids</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+      <span class="k">return</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">ids</span><span class="p">.</span><span class="nf">empty?</span>
+
+      <span class="n">queue</span> <span class="o">=</span> <span class="no">Queue</span><span class="p">.</span><span class="nf">new</span>
+      <span class="n">ids</span><span class="p">.</span><span class="nf">each</span> <span class="p">{</span> <span class="o">|</span><span class="nb">id</span><span class="o">|</span> <span class="n">queue</span> <span class="o">&lt;&lt;</span> <span class="nb">id</span> <span class="p">}</span>
+      <span class="n">worker_count</span> <span class="o">=</span> <span class="p">[</span><span class="n">ids</span><span class="p">.</span><span class="nf">length</span><span class="p">,</span> <span class="no">TAG_FETCH_CONCURRENCY</span><span class="p">].</span><span class="nf">min</span>
+      <span class="n">worker_results</span> <span class="o">=</span> <span class="no">Array</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">worker_count</span><span class="p">)</span> <span class="p">{</span> <span class="p">{}</span> <span class="p">}</span>
+
+      <span class="n">threads</span> <span class="o">=</span> <span class="no">Array</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">worker_count</span><span class="p">)</span> <span class="k">do</span> <span class="o">|</span><span class="n">index</span><span class="o">|</span>
+        <span class="no">Thread</span><span class="p">.</span><span class="nf">new</span> <span class="k">do</span>
+          <span class="no">Thread</span><span class="p">.</span><span class="nf">current</span><span class="p">.</span><span class="nf">report_on_exception</span> <span class="o">=</span> <span class="kp">false</span>
+          <span class="n">client</span> <span class="o">=</span> <span class="no">ApiClient</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="o">**</span><span class="n">options</span><span class="p">)</span>
+          <span class="n">results</span> <span class="o">=</span> <span class="n">worker_results</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+          <span class="k">begin</span>
+            <span class="kp">loop</span> <span class="k">do</span>
+              <span class="nb">id</span> <span class="o">=</span> <span class="k">begin</span>
+                <span class="n">queue</span><span class="p">.</span><span class="nf">pop</span><span class="p">(</span><span class="kp">true</span><span class="p">)</span>
+              <span class="k">rescue</span> <span class="no">ThreadError</span>
+                <span class="k">break</span>
+              <span class="k">end</span>
+
+              <span class="k">begin</span>
+                <span class="n">tag</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">fetch_tag</span><span class="p">(</span><span class="nb">id</span><span class="p">)</span>
+                <span class="n">results</span><span class="p">[</span><span class="nb">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">tag</span> <span class="k">if</span> <span class="n">tag</span>
+              <span class="k">rescue</span> <span class="no">StandardError</span> <span class="o">=&gt;</span> <span class="n">e</span>
+                <span class="no">Jekyll</span><span class="p">.</span><span class="nf">logger</span><span class="p">.</span><span class="nf">warn</span> <span class="s2">"Z-Blog:"</span><span class="p">,</span> <span class="s2">"failed to load tag </span><span class="si">#{</span><span class="nb">id</span><span class="si">}</span><span class="s2">: </span><span class="si">#{</span><span class="n">e</span><span class="p">.</span><span class="nf">message</span><span class="si">}</span><span class="s2">"</span>
+              <span class="k">end</span>
+            <span class="k">end</span>
+          <span class="k">ensure</span>
+            <span class="n">client</span><span class="p">.</span><span class="nf">close</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+      <span class="n">threads</span><span class="p">.</span><span class="nf">each</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:join</span><span class="p">)</span>
+
+      <span class="n">worker_results</span><span class="p">.</span><span class="nf">each_with_object</span><span class="p">({})</span> <span class="p">{</span> <span class="o">|</span><span class="n">results</span><span class="p">,</span> <span class="n">merged</span><span class="o">|</span> <span class="n">merged</span><span class="p">.</span><span class="nf">merge!</span><span class="p">(</span><span class="n">results</span><span class="p">)</span> <span class="p">}</span>
+    <span class="k">end</span>
+
+    <span class="k">class</span> <span class="nc">HtmlToMarkdown</span>
+      <span class="no">SKIPPED_TAGS</span> <span class="o">=</span> <span class="sx">%w[head script style noscript template]</span><span class="p">.</span><span class="nf">freeze</span>
+      <span class="no">BLOCK_CHILD_TAGS</span> <span class="o">=</span> <span class="sx">%w[p div blockquote pre table]</span><span class="p">.</span><span class="nf">freeze</span>
+
+      <span class="k">def</span> <span class="nf">convert</span><span class="p">(</span><span class="n">html</span><span class="p">)</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="no">CGI</span><span class="p">.</span><span class="nf">unescapeHTML</span><span class="p">(</span><span class="n">html</span><span class="p">.</span><span class="nf">to_s</span><span class="p">)</span>
+        <span class="n">fragment</span> <span class="o">=</span> <span class="no">Nokogiri</span><span class="o">::</span><span class="no">HTML</span><span class="o">::</span><span class="no">DocumentFragment</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="n">fragment</span><span class="p">.</span><span class="nf">children</span><span class="p">.</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">node</span><span class="o">|</span> <span class="n">render_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="p">}.</span><span class="nf">join</span>
+        <span class="n">cleanup</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="kp">private</span>
+
+      <span class="k">def</span> <span class="nf">render_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">node</span><span class="p">.</span><span class="nf">text?</span>
+          <span class="k">return</span> <span class="n">node</span><span class="p">.</span><span class="nf">text</span><span class="p">.</span><span class="nf">strip</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="n">escape_text</span><span class="p">(</span><span class="n">node</span><span class="p">.</span><span class="nf">text</span><span class="p">)</span>
+        <span class="k">end</span>
+        <span class="k">return</span> <span class="s2">""</span> <span class="k">unless</span> <span class="n">node</span><span class="p">.</span><span class="nf">element?</span>
+
+        <span class="nb">name</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">name</span><span class="p">.</span><span class="nf">downcase</span>
+        <span class="k">case</span> <span class="nb">name</span>
+        <span class="k">when</span> <span class="s2">"p"</span>
+          <span class="n">render_paragraph</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"h1"</span><span class="p">,</span> <span class="s2">"h2"</span><span class="p">,</span> <span class="s2">"h3"</span><span class="p">,</span> <span class="s2">"h4"</span><span class="p">,</span> <span class="s2">"h5"</span><span class="p">,</span> <span class="s2">"h6"</span>
+          <span class="n">render_heading</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"ul"</span><span class="p">,</span> <span class="s2">"ol"</span>
+          <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">render_list</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">when</span> <span class="s2">"blockquote"</span>
+          <span class="n">render_blockquote</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"pre"</span>
+          <span class="n">gutter_pre?</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">render_code_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">when</span> <span class="s2">"div"</span>
+          <span class="n">render_div</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"table"</span>
+          <span class="n">render_table_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"hr"</span>
+          <span class="s2">"</span><span class="se">\n\n</span><span class="s2">---</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">when</span> <span class="s2">"br"</span>
+          <span class="s2">"  </span><span class="se">\n</span><span class="s2">"</span>
+        <span class="k">when</span> <span class="s2">"img"</span>
+          <span class="n">render_image</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="o">*</span><span class="no">SKIPPED_TAGS</span>
+          <span class="s2">""</span>
+        <span class="k">else</span>
+          <span class="n">render_children_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_inline</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">node</span><span class="p">.</span><span class="nf">text?</span>
+          <span class="k">return</span> <span class="n">escape_text</span><span class="p">(</span><span class="n">node</span><span class="p">.</span><span class="nf">text</span><span class="p">)</span>
+        <span class="k">end</span>
+        <span class="k">return</span> <span class="s2">""</span> <span class="k">unless</span> <span class="n">node</span><span class="p">.</span><span class="nf">element?</span>
+
+        <span class="nb">name</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">name</span><span class="p">.</span><span class="nf">downcase</span>
+        <span class="k">case</span> <span class="nb">name</span>
+        <span class="k">when</span> <span class="s2">"br"</span>
+          <span class="s2">"  </span><span class="se">\n</span><span class="s2">"</span>
+        <span class="k">when</span> <span class="s2">"img"</span>
+          <span class="n">render_image</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"a"</span>
+          <span class="n">render_link</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"strong"</span><span class="p">,</span> <span class="s2">"b"</span>
+          <span class="n">emphasis</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s2">"**"</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"em"</span><span class="p">,</span> <span class="s2">"i"</span>
+          <span class="n">emphasis</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"del"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"strike"</span>
+          <span class="n">emphasis</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s2">"~~"</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"code"</span>
+          <span class="n">render_inline_code</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"span"</span>
+          <span class="k">if</span> <span class="n">node</span><span class="p">[</span><span class="s2">"class"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">split</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="s2">"editormd-tex"</span><span class="p">)</span>
+            <span class="s2">"$</span><span class="si">#{</span><span class="n">node</span><span class="p">.</span><span class="nf">text</span><span class="p">.</span><span class="nf">strip</span><span class="si">}</span><span class="s2">$"</span>
+          <span class="k">else</span>
+            <span class="n">render_children_inline</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+          <span class="k">end</span>
+        <span class="k">when</span> <span class="s2">"p"</span>
+          <span class="n">render_paragraph</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"div"</span>
+          <span class="n">render_div</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"ul"</span><span class="p">,</span> <span class="s2">"ol"</span>
+          <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">render_list</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">when</span> <span class="s2">"blockquote"</span>
+          <span class="n">render_blockquote</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"pre"</span>
+          <span class="n">gutter_pre?</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">render_code_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">when</span> <span class="s2">"table"</span>
+          <span class="n">render_table_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">when</span> <span class="s2">"hr"</span>
+          <span class="s2">"</span><span class="se">\n\n</span><span class="s2">---</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">when</span> <span class="o">*</span><span class="no">SKIPPED_TAGS</span>
+          <span class="s2">""</span>
+        <span class="k">else</span>
+          <span class="n">render_children_inline</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_children_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">node</span><span class="p">.</span><span class="nf">children</span><span class="p">.</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">child</span><span class="o">|</span> <span class="n">render_block</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="p">}.</span><span class="nf">join</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_children_inline</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">node</span><span class="p">.</span><span class="nf">children</span><span class="p">.</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">child</span><span class="o">|</span> <span class="n">render_inline</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="p">}.</span><span class="nf">join</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">escape_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="n">text</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="sr">/[&amp;&lt;&gt;]/</span><span class="p">,</span> <span class="s2">"&amp;"</span> <span class="o">=&gt;</span> <span class="s2">"&amp;amp;"</span><span class="p">,</span> <span class="s2">"&lt;"</span> <span class="o">=&gt;</span> <span class="s2">"&amp;lt;"</span><span class="p">,</span> <span class="s2">"&gt;"</span> <span class="o">=&gt;</span> <span class="s2">"&amp;gt;"</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">emphasis</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">marker</span><span class="p">)</span>
+        <span class="n">inner</span> <span class="o">=</span> <span class="n">render_children_inline</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">match</span> <span class="o">=</span> <span class="n">inner</span><span class="p">.</span><span class="nf">match</span><span class="p">(</span><span class="sr">/\A(\s*)(.*?)(\s*)\z/m</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">inner</span> <span class="k">unless</span> <span class="n">match</span>
+
+        <span class="s2">"</span><span class="si">#{</span><span class="n">match</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}#{</span><span class="n">marker</span><span class="si">}#{</span><span class="n">match</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}#{</span><span class="n">marker</span><span class="si">}#{</span><span class="n">match</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_paragraph</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">node</span><span class="p">[</span><span class="s2">"class"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">split</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="s2">"editormd-tex"</span><span class="p">)</span>
+          <span class="n">tex</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">text</span><span class="p">.</span><span class="nf">strip</span>
+          <span class="k">return</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">$$</span><span class="se">\n</span><span class="si">#{</span><span class="n">tex</span><span class="si">}</span><span class="se">\n</span><span class="s2">$$</span><span class="se">\n\n</span><span class="s2">"</span> <span class="k">unless</span> <span class="n">tex</span><span class="p">.</span><span class="nf">empty?</span>
+        <span class="k">end</span>
+
+        <span class="n">inner</span> <span class="o">=</span> <span class="n">render_children_inline</span><span class="p">(</span><span class="n">node</span><span class="p">).</span><span class="nf">strip</span>
+        <span class="n">inner</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">inner</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_heading</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">level</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">name</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="nf">to_i</span>
+        <span class="n">inner</span> <span class="o">=</span> <span class="n">render_children_inline</span><span class="p">(</span><span class="n">node</span><span class="p">).</span><span class="nf">strip</span>
+        <span class="n">inner</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="s1">'#'</span> <span class="o">*</span> <span class="n">level</span><span class="si">}</span><span class="s2"> </span><span class="si">#{</span><span class="n">inner</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_link</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">classes</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">"class"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">split</span>
+        <span class="n">inner</span> <span class="o">=</span> <span class="n">render_children_inline</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">inner</span><span class="p">.</span><span class="nf">strip</span><span class="p">.</span><span class="nf">empty?</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="n">classes</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="s2">"header-link"</span><span class="p">)</span> <span class="o">||</span> <span class="n">classes</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="s2">"reference-link"</span><span class="p">))</span>
+          <span class="k">return</span> <span class="s2">""</span>
+        <span class="k">end</span>
+
+        <span class="n">href</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">"href"</span><span class="p">].</span><span class="nf">to_s</span>
+        <span class="k">return</span> <span class="n">inner</span> <span class="k">if</span> <span class="n">href</span><span class="p">.</span><span class="nf">empty?</span>
+
+        <span class="n">title</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">"title"</span><span class="p">].</span><span class="nf">to_s</span>
+        <span class="n">title_part</span> <span class="o">=</span> <span class="n">title</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="sx">%( "</span><span class="si">#{</span><span class="n">title</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="s1">'"'</span><span class="p">,</span> <span class="s1">'\\"'</span><span class="p">)</span><span class="si">}</span><span class="sx">")</span>
+        <span class="s2">"[</span><span class="si">#{</span><span class="n">inner</span><span class="si">}</span><span class="s2">](</span><span class="si">#{</span><span class="n">format_destination</span><span class="p">(</span><span class="n">href</span><span class="p">)</span><span class="si">}#{</span><span class="n">title_part</span><span class="si">}</span><span class="s2">)"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_image</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">src</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">"src"</span><span class="p">].</span><span class="nf">to_s</span>
+        <span class="k">return</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">src</span><span class="p">.</span><span class="nf">empty?</span>
+
+        <span class="n">extra_attributes</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">attribute_nodes</span><span class="p">.</span><span class="nf">map</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:name</span><span class="p">)</span> <span class="o">-</span> <span class="sx">%w[src alt title]</span>
+        <span class="k">return</span> <span class="n">node</span><span class="p">.</span><span class="nf">to_html</span> <span class="k">if</span> <span class="n">extra_attributes</span><span class="p">.</span><span class="nf">any?</span>
+
+        <span class="n">alt</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">"alt"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"]"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">]"</span><span class="p">)</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">"title"</span><span class="p">].</span><span class="nf">to_s</span>
+        <span class="n">title_part</span> <span class="o">=</span> <span class="n">title</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="sx">%( "</span><span class="si">#{</span><span class="n">title</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="s1">'"'</span><span class="p">,</span> <span class="s1">'\\"'</span><span class="p">)</span><span class="si">}</span><span class="sx">")</span>
+        <span class="s2">"![</span><span class="si">#{</span><span class="n">alt</span><span class="si">}</span><span class="s2">](</span><span class="si">#{</span><span class="n">format_destination</span><span class="p">(</span><span class="n">src</span><span class="p">)</span><span class="si">}#{</span><span class="n">title_part</span><span class="si">}</span><span class="s2">)"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">format_destination</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">url</span> <span class="k">unless</span> <span class="n">url</span><span class="p">.</span><span class="nf">match?</span><span class="p">(</span><span class="sr">/[\s()]/</span><span class="p">)</span>
+
+        <span class="n">encoded</span> <span class="o">=</span> <span class="n">url</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"&lt;"</span><span class="p">,</span> <span class="s2">"%3C"</span><span class="p">).</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"&gt;"</span><span class="p">,</span> <span class="s2">"%3E"</span><span class="p">)</span>
+        <span class="s2">"&lt;</span><span class="si">#{</span><span class="n">encoded</span><span class="si">}</span><span class="s2">&gt;"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_inline_code</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">text</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="sr">/\r\n?/</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="p">.</span><span class="nf">tr</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span>
+        <span class="n">delimiter</span> <span class="o">=</span> <span class="s2">"`"</span>
+        <span class="n">delimiter</span> <span class="o">+=</span> <span class="s2">"`"</span> <span class="k">while</span> <span class="n">text</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="n">delimiter</span><span class="p">)</span>
+        <span class="n">padding</span> <span class="o">=</span> <span class="n">text</span><span class="p">.</span><span class="nf">start_with?</span><span class="p">(</span><span class="s2">"`"</span><span class="p">)</span> <span class="o">||</span> <span class="n">text</span><span class="p">.</span><span class="nf">end_with?</span><span class="p">(</span><span class="s2">"`"</span><span class="p">)</span> <span class="p">?</span> <span class="s2">" "</span> <span class="p">:</span> <span class="s2">""</span>
+        <span class="s2">"</span><span class="si">#{</span><span class="n">delimiter</span><span class="si">}#{</span><span class="n">padding</span><span class="si">}#{</span><span class="n">text</span><span class="si">}#{</span><span class="n">padding</span><span class="si">}#{</span><span class="n">delimiter</span><span class="si">}</span><span class="s2">"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_div</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">code_block_container?</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+          <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">render_code_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">else</span>
+          <span class="n">inner</span> <span class="o">=</span> <span class="n">render_children_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+          <span class="n">inner</span><span class="p">.</span><span class="nf">strip</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">inner</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">code_block_container?</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">classes</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">"class"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">split</span>
+        <span class="n">classes</span><span class="p">.</span><span class="nf">any?</span> <span class="k">do</span> <span class="o">|</span><span class="n">klass</span><span class="o">|</span>
+          <span class="n">klass</span> <span class="o">==</span> <span class="s2">"highlight"</span> <span class="o">||</span> <span class="n">klass</span> <span class="o">==</span> <span class="s2">"highlighter-rouge"</span> <span class="o">||</span> <span class="n">klass</span><span class="p">.</span><span class="nf">start_with?</span><span class="p">(</span><span class="s2">"language-"</span><span class="p">)</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_code_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">code</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">at_css</span><span class="p">(</span><span class="s2">"code"</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">code_text</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">code</span><span class="p">)</span>
+        <span class="n">language</span> <span class="o">=</span> <span class="n">detect_language</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">code</span><span class="p">)</span>
+        <span class="n">fenced_code</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">code_text</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">code</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">code</span><span class="p">.</span><span class="nf">text</span> <span class="k">if</span> <span class="n">code</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">gutter_pre?</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
+
+        <span class="c1"># Rouge line-number tables keep the gutter (numbers) in one &lt;pre&gt; and the</span>
+        <span class="c1"># real source in the sibling .rouge-code cell; ignore the gutter.</span>
+        <span class="n">source_pre</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">at_css</span><span class="p">(</span><span class="s2">".rouge-code pre"</span><span class="p">)</span> <span class="o">||</span> <span class="n">node</span><span class="p">.</span><span class="nf">at_css</span><span class="p">(</span><span class="s2">"pre:not(.lineno)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">source_pre</span><span class="p">.</span><span class="nf">text</span> <span class="k">if</span> <span class="n">source_pre</span>
+        <span class="k">return</span> <span class="n">node</span><span class="p">.</span><span class="nf">text</span> <span class="k">if</span> <span class="n">node</span><span class="p">.</span><span class="nf">name</span><span class="p">.</span><span class="nf">downcase</span> <span class="o">==</span> <span class="s2">"pre"</span>
+
+        <span class="n">node</span><span class="p">.</span><span class="nf">at_css</span><span class="p">(</span><span class="s2">"pre"</span><span class="p">)</span><span class="o">&amp;</span><span class="p">.</span><span class="nf">text</span> <span class="o">||</span> <span class="n">node</span><span class="p">.</span><span class="nf">text</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">gutter_pre?</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">pre</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">name</span><span class="p">.</span><span class="nf">downcase</span> <span class="o">==</span> <span class="s2">"pre"</span> <span class="p">?</span> <span class="n">node</span> <span class="p">:</span> <span class="n">node</span><span class="p">.</span><span class="nf">ancestors</span><span class="p">(</span><span class="s2">"pre"</span><span class="p">).</span><span class="nf">first</span>
+        <span class="k">return</span> <span class="kp">false</span> <span class="k">unless</span> <span class="n">pre</span>
+
+        <span class="n">classes</span> <span class="o">=</span> <span class="n">pre</span><span class="p">[</span><span class="s2">"class"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">split</span>
+        <span class="k">return</span> <span class="kp">true</span> <span class="k">if</span> <span class="n">classes</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="s2">"lineno"</span><span class="p">)</span> <span class="o">||</span> <span class="n">classes</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="s2">"gutter"</span><span class="p">)</span>
+
+        <span class="n">parent</span> <span class="o">=</span> <span class="n">pre</span><span class="p">.</span><span class="nf">parent</span>
+        <span class="k">return</span> <span class="kp">false</span> <span class="k">unless</span> <span class="n">parent</span><span class="o">&amp;</span><span class="p">.</span><span class="nf">element?</span>
+
+        <span class="n">parent_classes</span> <span class="o">=</span> <span class="n">parent</span><span class="p">[</span><span class="s2">"class"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">split</span>
+        <span class="sx">%w[td th]</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="n">parent</span><span class="p">.</span><span class="nf">name</span><span class="p">.</span><span class="nf">downcase</span><span class="p">)</span> <span class="o">&amp;&amp;</span>
+          <span class="n">parent_classes</span><span class="p">.</span><span class="nf">any?</span> <span class="p">{</span> <span class="o">|</span><span class="n">klass</span><span class="o">|</span> <span class="n">klass</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="s2">"gutter"</span><span class="p">)</span> <span class="o">||</span> <span class="n">klass</span> <span class="o">==</span> <span class="s2">"gl"</span> <span class="p">}</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">detect_language</span><span class="p">(</span><span class="o">*</span><span class="n">nodes</span><span class="p">)</span>
+        <span class="n">nodes</span><span class="p">.</span><span class="nf">compact</span><span class="p">.</span><span class="nf">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">node</span><span class="o">|</span>
+          <span class="n">classes</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">"class"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">split</span>
+          <span class="n">language_class</span> <span class="o">=</span> <span class="n">classes</span><span class="p">.</span><span class="nf">find</span> <span class="p">{</span> <span class="o">|</span><span class="n">klass</span><span class="o">|</span> <span class="n">klass</span><span class="p">.</span><span class="nf">start_with?</span><span class="p">(</span><span class="s2">"language-"</span><span class="p">)</span> <span class="p">}</span>
+          <span class="k">return</span> <span class="n">language_class</span><span class="p">.</span><span class="nf">sub</span><span class="p">(</span><span class="sr">/\Alanguage-/</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="k">if</span> <span class="n">language_class</span>
+        <span class="k">end</span>
+        <span class="kp">nil</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">fenced_code</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="p">.</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="sr">/\r\n?/</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">).</span><span class="nf">chomp</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">longest_run</span> <span class="o">=</span> <span class="n">text</span><span class="p">.</span><span class="nf">scan</span><span class="p">(</span><span class="sr">/`+/</span><span class="p">).</span><span class="nf">map</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:length</span><span class="p">).</span><span class="nf">max</span><span class="p">.</span><span class="nf">to_i</span>
+        <span class="n">fence</span> <span class="o">=</span> <span class="s2">"`"</span> <span class="o">*</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="n">longest_run</span> <span class="o">+</span> <span class="mi">1</span><span class="p">].</span><span class="nf">max</span>
+        <span class="n">language</span> <span class="o">=</span> <span class="n">language</span><span class="p">.</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">strip</span><span class="p">.</span><span class="nf">downcase</span>
+        <span class="s2">"</span><span class="si">#{</span><span class="n">fence</span><span class="si">}#{</span><span class="n">language</span><span class="si">}</span><span class="se">\n</span><span class="si">#{</span><span class="n">text</span><span class="si">}</span><span class="se">\n</span><span class="si">#{</span><span class="n">fence</span><span class="si">}</span><span class="s2">"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_blockquote</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">inner</span> <span class="o">=</span> <span class="n">cleanup</span><span class="p">(</span><span class="n">node</span><span class="p">.</span><span class="nf">children</span><span class="p">.</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">child</span><span class="o">|</span> <span class="n">render_block</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="p">}.</span><span class="nf">join</span><span class="p">).</span><span class="nf">sub</span><span class="p">(</span><span class="sr">/\n+\z/</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">inner</span><span class="p">.</span><span class="nf">empty?</span>
+
+        <span class="n">quoted</span> <span class="o">=</span> <span class="n">inner</span><span class="p">.</span><span class="nf">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">).</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">line</span><span class="o">|</span> <span class="n">line</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="s2">"&gt;"</span> <span class="p">:</span> <span class="s2">"&gt; </span><span class="si">#{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span> <span class="p">}.</span><span class="nf">join</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">classes</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="s2">"class"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">split</span>
+        <span class="n">prompt</span> <span class="o">=</span> <span class="n">classes</span><span class="p">.</span><span class="nf">find</span> <span class="p">{</span> <span class="o">|</span><span class="n">klass</span><span class="o">|</span> <span class="n">klass</span><span class="p">.</span><span class="nf">start_with?</span><span class="p">(</span><span class="s2">"prompt-"</span><span class="p">)</span> <span class="p">}</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="n">prompt</span> <span class="p">?</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">{: .</span><span class="si">#{</span><span class="n">prompt</span><span class="si">}</span><span class="s2"> }"</span> <span class="p">:</span> <span class="s2">""</span>
+        <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">quoted</span><span class="si">}#{</span><span class="n">suffix</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_list</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">ordered</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">name</span><span class="p">.</span><span class="nf">downcase</span> <span class="o">==</span> <span class="s2">"ol"</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">element_children</span><span class="p">.</span><span class="nf">select</span> <span class="p">{</span> <span class="o">|</span><span class="n">child</span><span class="o">|</span> <span class="n">child</span><span class="p">.</span><span class="nf">name</span><span class="p">.</span><span class="nf">downcase</span> <span class="o">==</span> <span class="s2">"li"</span> <span class="p">}</span>
+
+        <span class="n">items</span><span class="p">.</span><span class="nf">each_with_index</span><span class="p">.</span><span class="nf">map</span> <span class="k">do</span> <span class="o">|</span><span class="n">item</span><span class="p">,</span> <span class="n">index</span><span class="o">|</span>
+          <span class="n">marker</span> <span class="o">=</span> <span class="n">ordered</span> <span class="p">?</span> <span class="s2">"</span><span class="si">#{</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="si">}</span><span class="s2">. "</span> <span class="p">:</span> <span class="s2">"- "</span>
+          <span class="n">content</span> <span class="o">=</span> <span class="n">render_list_item</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+          <span class="n">lines</span> <span class="o">=</span> <span class="n">content</span><span class="p">.</span><span class="nf">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+          <span class="n">first</span> <span class="o">=</span> <span class="s2">"</span><span class="si">#{</span><span class="n">marker</span><span class="si">}#{</span><span class="n">lines</span><span class="p">.</span><span class="nf">shift</span><span class="p">.</span><span class="nf">to_s</span><span class="si">}</span><span class="s2">"</span>
+          <span class="n">rest</span> <span class="o">=</span> <span class="n">lines</span><span class="p">.</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">line</span><span class="o">|</span> <span class="n">line</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="s2">"    </span><span class="si">#{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span> <span class="p">}</span>
+          <span class="p">([</span><span class="n">first</span><span class="p">]</span> <span class="o">+</span> <span class="n">rest</span><span class="p">).</span><span class="nf">join</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">end</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_list_item</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">inline_buffer</span> <span class="o">=</span> <span class="o">+</span><span class="s2">""</span>
+
+        <span class="n">item</span><span class="p">.</span><span class="nf">children</span><span class="p">.</span><span class="nf">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">child</span><span class="o">|</span>
+          <span class="k">if</span> <span class="n">child</span><span class="p">.</span><span class="nf">element?</span> <span class="o">&amp;&amp;</span> <span class="sx">%w[ul ol]</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="n">child</span><span class="p">.</span><span class="nf">name</span><span class="p">.</span><span class="nf">downcase</span><span class="p">)</span>
+            <span class="n">flush_inline</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">inline_buffer</span><span class="p">)</span>
+            <span class="n">inline_buffer</span> <span class="o">=</span> <span class="o">+</span><span class="s2">""</span>
+            <span class="n">parts</span> <span class="o">&lt;&lt;</span> <span class="n">render_list</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+          <span class="k">elsif</span> <span class="n">child</span><span class="p">.</span><span class="nf">element?</span> <span class="o">&amp;&amp;</span> <span class="no">BLOCK_CHILD_TAGS</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="n">child</span><span class="p">.</span><span class="nf">name</span><span class="p">.</span><span class="nf">downcase</span><span class="p">)</span>
+            <span class="n">flush_inline</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">inline_buffer</span><span class="p">)</span>
+            <span class="n">inline_buffer</span> <span class="o">=</span> <span class="o">+</span><span class="s2">""</span>
+            <span class="n">block</span> <span class="o">=</span> <span class="n">render_block</span><span class="p">(</span><span class="n">child</span><span class="p">).</span><span class="nf">strip</span>
+            <span class="n">parts</span> <span class="o">&lt;&lt;</span> <span class="n">block</span> <span class="k">unless</span> <span class="n">block</span><span class="p">.</span><span class="nf">empty?</span>
+          <span class="k">else</span>
+            <span class="n">inline_buffer</span> <span class="o">&lt;&lt;</span> <span class="n">render_inline</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+
+        <span class="n">flush_inline</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">inline_buffer</span><span class="p">)</span>
+        <span class="n">parts</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">flush_inline</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">buffer</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">buffer</span><span class="p">.</span><span class="nf">strip</span>
+        <span class="n">parts</span> <span class="o">&lt;&lt;</span> <span class="n">text</span> <span class="k">unless</span> <span class="n">text</span><span class="p">.</span><span class="nf">empty?</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_table_block</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">layout_table?</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+          <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">node</span><span class="p">.</span><span class="nf">to_html</span><span class="p">.</span><span class="nf">strip</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">else</span>
+          <span class="n">table</span> <span class="o">=</span> <span class="n">render_table</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+          <span class="n">table</span><span class="p">.</span><span class="nf">empty?</span> <span class="p">?</span> <span class="s2">""</span> <span class="p">:</span> <span class="s2">"</span><span class="se">\n\n</span><span class="si">#{</span><span class="n">table</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">layout_table?</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kp">true</span> <span class="k">unless</span> <span class="n">node</span><span class="p">[</span><span class="s2">"style"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">strip</span><span class="p">.</span><span class="nf">empty?</span>
+
+        <span class="n">node</span><span class="p">.</span><span class="nf">css</span><span class="p">(</span><span class="s2">"td, th"</span><span class="p">).</span><span class="nf">any?</span> <span class="k">do</span> <span class="o">|</span><span class="n">cell</span><span class="o">|</span>
+          <span class="n">cell</span><span class="p">[</span><span class="s2">"style"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">.</span><span class="nf">match?</span><span class="p">(</span><span class="sr">/width|vertical-align|padding/i</span><span class="p">)</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_table</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">node</span><span class="p">.</span><span class="nf">xpath</span><span class="p">(</span><span class="s2">"./thead/tr|./tbody/tr|./tfoot/tr|./tr"</span><span class="p">).</span><span class="nf">map</span> <span class="k">do</span> <span class="o">|</span><span class="n">row</span><span class="o">|</span>
+          <span class="n">row</span><span class="p">.</span><span class="nf">xpath</span><span class="p">(</span><span class="s2">"./th|./td"</span><span class="p">).</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">cell</span><span class="o">|</span> <span class="n">render_table_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span> <span class="p">}</span>
+        <span class="k">end</span>
+        <span class="n">rows</span><span class="p">.</span><span class="nf">reject!</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:empty?</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">rows</span><span class="p">.</span><span class="nf">empty?</span>
+
+        <span class="n">header</span> <span class="o">=</span> <span class="n">rows</span><span class="p">.</span><span class="nf">shift</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="p">([</span><span class="n">header</span><span class="p">.</span><span class="nf">length</span><span class="p">]</span> <span class="o">+</span> <span class="n">rows</span><span class="p">.</span><span class="nf">map</span><span class="p">(</span><span class="o">&amp;</span><span class="ss">:length</span><span class="p">)).</span><span class="nf">max</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">output</span> <span class="o">&lt;&lt;</span> <span class="n">table_row</span><span class="p">(</span><span class="n">header</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+        <span class="n">output</span> <span class="o">&lt;&lt;</span> <span class="s2">"| </span><span class="si">#{</span><span class="no">Array</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="s2">"---"</span><span class="p">).</span><span class="nf">join</span><span class="p">(</span><span class="s2">" | "</span><span class="p">)</span><span class="si">}</span><span class="s2"> |"</span>
+        <span class="n">rows</span><span class="p">.</span><span class="nf">each</span> <span class="p">{</span> <span class="o">|</span><span class="n">row</span><span class="o">|</span> <span class="n">output</span> <span class="o">&lt;&lt;</span> <span class="n">table_row</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span> <span class="p">}</span>
+        <span class="n">output</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">table_row</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+        <span class="n">padded</span> <span class="o">=</span> <span class="n">cells</span> <span class="o">+</span> <span class="no">Array</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">width</span> <span class="o">-</span> <span class="n">cells</span><span class="p">.</span><span class="nf">length</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="s2">"| </span><span class="si">#{</span><span class="n">padded</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s1">' | '</span><span class="p">)</span><span class="si">}</span><span class="s2"> |"</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">render_table_cell</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">cell</span><span class="p">.</span><span class="nf">children</span><span class="p">.</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">child</span><span class="o">|</span> <span class="n">render_inline</span><span class="p">(</span><span class="n">child</span><span class="p">)</span> <span class="p">}.</span><span class="nf">join</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="sr">/[ \t]*\n+[ \t]*/</span><span class="p">,</span> <span class="s2">"&lt;br&gt;"</span><span class="p">).</span><span class="nf">strip</span>
+        <span class="n">text</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"|"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">|"</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">cleanup</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="n">text</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="sr">/\r\n?/</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">).</span><span class="nf">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">output</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">fence</span> <span class="o">=</span> <span class="kp">nil</span>
+        <span class="n">blank_seen</span> <span class="o">=</span> <span class="kp">false</span>
+
+        <span class="n">lines</span><span class="p">.</span><span class="nf">each</span> <span class="k">do</span> <span class="o">|</span><span class="n">line</span><span class="o">|</span>
+          <span class="k">if</span> <span class="n">fence</span>
+            <span class="n">output</span> <span class="o">&lt;&lt;</span> <span class="n">line</span>
+            <span class="k">if</span> <span class="n">line</span><span class="p">.</span><span class="nf">strip</span><span class="p">.</span><span class="nf">match?</span><span class="p">(</span><span class="sr">/\A</span><span class="si">#{</span><span class="no">Regexp</span><span class="p">.</span><span class="nf">escape</span><span class="p">(</span><span class="n">fence</span><span class="p">[</span><span class="ss">:char</span><span class="p">])</span><span class="si">}</span><span class="sr">{</span><span class="si">#{</span><span class="n">fence</span><span class="p">[</span><span class="ss">:length</span><span class="p">]</span><span class="si">}</span><span class="sr">,}\z/</span><span class="p">)</span>
+              <span class="n">fence</span> <span class="o">=</span> <span class="kp">nil</span>
+            <span class="k">end</span>
+          <span class="k">elsif</span> <span class="p">(</span><span class="n">match</span> <span class="o">=</span> <span class="n">line</span><span class="p">.</span><span class="nf">match</span><span class="p">(</span><span class="sr">/\A\s*(`{3,}|~{3,})/</span><span class="p">))</span>
+            <span class="n">marker</span> <span class="o">=</span> <span class="n">match</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">fence</span> <span class="o">=</span> <span class="p">{</span> <span class="ss">char: </span><span class="n">marker</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="ss">length: </span><span class="n">marker</span><span class="p">.</span><span class="nf">length</span> <span class="p">}</span>
+            <span class="n">output</span> <span class="o">&lt;&lt;</span> <span class="n">line</span>
+            <span class="n">blank_seen</span> <span class="o">=</span> <span class="kp">false</span>
+          <span class="k">elsif</span> <span class="n">line</span><span class="p">.</span><span class="nf">strip</span><span class="p">.</span><span class="nf">empty?</span>
+            <span class="k">unless</span> <span class="n">blank_seen</span> <span class="o">||</span> <span class="n">output</span><span class="p">.</span><span class="nf">empty?</span>
+              <span class="n">output</span> <span class="o">&lt;&lt;</span> <span class="s2">""</span>
+              <span class="n">blank_seen</span> <span class="o">=</span> <span class="kp">true</span>
+            <span class="k">end</span>
+          <span class="k">else</span>
+            <span class="n">output</span> <span class="o">&lt;&lt;</span> <span class="n">line</span>
+            <span class="n">blank_seen</span> <span class="o">=</span> <span class="kp">false</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+
+        <span class="n">output</span><span class="p">.</span><span class="nf">pop</span> <span class="k">while</span> <span class="n">output</span><span class="p">.</span><span class="nf">last</span> <span class="o">&amp;&amp;</span> <span class="n">output</span><span class="p">.</span><span class="nf">last</span><span class="p">.</span><span class="nf">empty?</span>
+        <span class="n">output</span><span class="p">.</span><span class="nf">shift</span> <span class="k">while</span> <span class="n">output</span><span class="p">.</span><span class="nf">first</span> <span class="o">&amp;&amp;</span> <span class="n">output</span><span class="p">.</span><span class="nf">first</span><span class="p">.</span><span class="nf">empty?</span>
+        <span class="k">return</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">output</span><span class="p">.</span><span class="nf">empty?</span>
+
+        <span class="s2">"</span><span class="si">#{</span><span class="n">output</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+
+    <span class="k">class</span> <span class="nc">DocumentBuilder</span>
+      <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="n">site</span><span class="p">:,</span> <span class="n">categories</span><span class="p">:,</span> <span class="n">tags</span><span class="p">:)</span>
+        <span class="vi">@site</span> <span class="o">=</span> <span class="n">site</span>
+        <span class="vi">@categories</span> <span class="o">=</span> <span class="n">categories</span>
+        <span class="vi">@tags</span> <span class="o">=</span> <span class="n">tags</span>
+        <span class="vi">@converter</span> <span class="o">=</span> <span class="no">HtmlToMarkdown</span><span class="p">.</span><span class="nf">new</span>
+        <span class="vi">@used_slugs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="vi">@category_slugs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="vi">@tag_slugs</span> <span class="o">=</span> <span class="p">{}</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">build</span><span class="p">(</span><span class="n">post</span><span class="p">)</span>
+        <span class="nb">id</span> <span class="o">=</span> <span class="n">post</span><span class="p">[</span><span class="s2">"ID"</span><span class="p">].</span><span class="nf">to_s</span>
+        <span class="n">timestamp</span> <span class="o">=</span> <span class="n">extract_timestamp</span><span class="p">(</span><span class="n">post</span><span class="p">)</span>
+        <span class="n">date</span> <span class="o">=</span> <span class="no">Time</span><span class="p">.</span><span class="nf">at</span><span class="p">(</span><span class="n">timestamp</span><span class="p">).</span><span class="nf">utc</span>
+        <span class="n">slug</span> <span class="o">=</span> <span class="n">unique_slug</span><span class="p">(</span><span class="no">BuildFetcher</span><span class="p">.</span><span class="nf">slugify</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="s2">"Alias"</span><span class="p">],</span> <span class="s2">"post-</span><span class="si">#{</span><span class="nb">id</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span> <span class="nb">id</span><span class="p">)</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">prepare_body</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="s2">"Content"</span><span class="p">])</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">build_data</span><span class="p">(</span><span class="n">post</span><span class="p">,</span> <span class="n">timestamp</span><span class="p">,</span> <span class="n">date</span><span class="p">,</span> <span class="n">slug</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>
+
+        <span class="n">create_document</span><span class="p">(</span><span class="n">date</span><span class="p">,</span> <span class="n">slug</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="kp">private</span>
+
+      <span class="k">def</span> <span class="nf">extract_timestamp</span><span class="p">(</span><span class="n">post</span><span class="p">)</span>
+        <span class="n">timestamp</span> <span class="o">=</span> <span class="n">post</span><span class="p">[</span><span class="s2">"PostTime"</span><span class="p">].</span><span class="nf">to_i</span>
+        <span class="n">timestamp</span> <span class="o">=</span> <span class="n">post</span><span class="p">[</span><span class="s2">"CreateTime"</span><span class="p">].</span><span class="nf">to_i</span> <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+        <span class="n">timestamp</span> <span class="o">=</span> <span class="vi">@site</span><span class="p">.</span><span class="nf">time</span><span class="p">.</span><span class="nf">to_i</span> <span class="k">if</span> <span class="n">timestamp</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+        <span class="n">timestamp</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">prepare_body</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+        <span class="n">protect_liquid</span><span class="p">(</span><span class="vi">@converter</span><span class="p">.</span><span class="nf">convert</span><span class="p">(</span><span class="n">content</span><span class="p">))</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">build_data</span><span class="p">(</span><span class="n">post</span><span class="p">,</span> <span class="n">timestamp</span><span class="p">,</span> <span class="n">date</span><span class="p">,</span> <span class="n">slug</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+          <span class="s2">"title"</span> <span class="o">=&gt;</span> <span class="no">CGI</span><span class="p">.</span><span class="nf">unescapeHTML</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="s2">"Title"</span><span class="p">].</span><span class="nf">to_s</span><span class="p">),</span>
+          <span class="s2">"date"</span> <span class="o">=&gt;</span> <span class="n">date</span><span class="p">.</span><span class="nf">iso8601</span><span class="p">,</span>
+          <span class="s2">"categories"</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="n">category_slug</span><span class="p">(</span><span class="n">post</span><span class="p">)],</span>
+          <span class="s2">"tags"</span> <span class="o">=&gt;</span> <span class="n">tag_slugs</span><span class="p">(</span><span class="n">post</span><span class="p">),</span>
+          <span class="s2">"slug"</span> <span class="o">=&gt;</span> <span class="n">slug</span>
+        <span class="p">}</span>
+        <span class="n">data</span><span class="p">[</span><span class="s2">"math"</span><span class="p">]</span> <span class="o">=</span> <span class="kp">true</span> <span class="k">if</span> <span class="n">math_used?</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
+        <span class="n">data</span><span class="p">[</span><span class="s2">"pin"</span><span class="p">]</span> <span class="o">=</span> <span class="kp">true</span> <span class="k">if</span> <span class="n">post</span><span class="p">[</span><span class="s2">"IsTop"</span><span class="p">].</span><span class="nf">to_i</span> <span class="o">==</span> <span class="mi">1</span>
+
+        <span class="n">update_time</span> <span class="o">=</span> <span class="n">post</span><span class="p">[</span><span class="s2">"UpdateTime"</span><span class="p">].</span><span class="nf">to_i</span>
+        <span class="n">data</span><span class="p">[</span><span class="s2">"last_modified_at"</span><span class="p">]</span> <span class="o">=</span> <span class="no">Time</span><span class="p">.</span><span class="nf">at</span><span class="p">(</span><span class="n">update_time</span><span class="p">).</span><span class="nf">utc</span><span class="p">.</span><span class="nf">iso8601</span> <span class="k">if</span> <span class="n">update_time</span> <span class="o">&gt;</span> <span class="n">timestamp</span>
+        <span class="n">data</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">math_used?</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
+        <span class="n">body</span><span class="p">.</span><span class="nf">include?</span><span class="p">(</span><span class="s2">"$$"</span><span class="p">)</span> <span class="o">||</span> <span class="n">body</span><span class="p">.</span><span class="nf">match?</span><span class="p">(</span><span class="sr">/\$[^$\n]+\$/</span><span class="p">)</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">category_slug</span><span class="p">(</span><span class="n">post</span><span class="p">)</span>
+        <span class="n">category_id</span> <span class="o">=</span> <span class="n">post</span><span class="p">[</span><span class="s2">"CateID"</span><span class="p">].</span><span class="nf">to_s</span>
+        <span class="vi">@category_slugs</span><span class="p">[</span><span class="n">category_id</span><span class="p">]</span> <span class="o">||=</span> <span class="k">begin</span>
+          <span class="n">category</span> <span class="o">=</span> <span class="vi">@categories</span><span class="p">[</span><span class="n">category_id</span><span class="p">]</span>
+          <span class="k">if</span> <span class="n">category</span><span class="p">.</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Hash</span><span class="p">)</span>
+            <span class="no">BuildFetcher</span><span class="p">.</span><span class="nf">slugify</span><span class="p">(</span><span class="n">category</span><span class="p">[</span><span class="s2">"Alias"</span><span class="p">],</span> <span class="s2">"category-</span><span class="si">#{</span><span class="n">category_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+          <span class="k">else</span>
+            <span class="s2">"uncategorized"</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">tag_slugs</span><span class="p">(</span><span class="n">post</span><span class="p">)</span>
+        <span class="no">BuildFetcher</span><span class="p">.</span><span class="nf">extract_tag_ids</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="s2">"Tag"</span><span class="p">]).</span><span class="nf">map</span> <span class="k">do</span> <span class="o">|</span><span class="n">tag_id</span><span class="o">|</span>
+          <span class="vi">@tag_slugs</span><span class="p">[</span><span class="n">tag_id</span><span class="p">]</span> <span class="o">||=</span> <span class="k">begin</span>
+            <span class="n">tag</span> <span class="o">=</span> <span class="vi">@tags</span><span class="p">[</span><span class="n">tag_id</span><span class="p">]</span>
+            <span class="n">alias_value</span> <span class="o">=</span> <span class="n">tag</span><span class="p">.</span><span class="nf">is_a?</span><span class="p">(</span><span class="no">Hash</span><span class="p">)</span> <span class="p">?</span> <span class="n">tag</span><span class="p">[</span><span class="s2">"Alias"</span><span class="p">]</span> <span class="p">:</span> <span class="kp">nil</span>
+            <span class="no">BuildFetcher</span><span class="p">.</span><span class="nf">slugify</span><span class="p">(</span><span class="n">alias_value</span><span class="p">,</span> <span class="s2">"tag-</span><span class="si">#{</span><span class="n">tag_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+          <span class="k">end</span>
+        <span class="k">end</span><span class="p">.</span><span class="nf">uniq</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">create_document</span><span class="p">(</span><span class="n">date</span><span class="p">,</span> <span class="n">slug</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>
+        <span class="c1"># Use the regular Markdown post pipeline on the converted Markdown body.</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="vi">@site</span><span class="p">.</span><span class="nf">in_source_dir</span><span class="p">(</span><span class="s2">"_posts"</span><span class="p">,</span> <span class="s2">"</span><span class="si">#{</span><span class="n">date</span><span class="p">.</span><span class="nf">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-%d'</span><span class="p">)</span><span class="si">}</span><span class="s2">-</span><span class="si">#{</span><span class="n">slug</span><span class="si">}</span><span class="s2">.md"</span><span class="p">)</span>
+        <span class="n">document</span> <span class="o">=</span> <span class="no">Jekyll</span><span class="o">::</span><span class="no">Document</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="ss">site: </span><span class="vi">@site</span><span class="p">,</span> <span class="ss">collection: </span><span class="vi">@site</span><span class="p">.</span><span class="nf">posts</span><span class="p">)</span>
+        <span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:merge_defaults</span><span class="p">)</span>
+        <span class="n">document</span><span class="p">.</span><span class="nf">merge_data!</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">document</span><span class="p">.</span><span class="nf">content</span> <span class="o">=</span> <span class="n">body</span>
+        <span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:populate_title</span><span class="p">)</span>
+        <span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:populate_categories</span><span class="p">)</span>
+        <span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:populate_tags</span><span class="p">)</span>
+        <span class="n">document</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="ss">:generate_excerpt</span><span class="p">)</span>
+        <span class="n">document</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">protect_liquid</span><span class="p">(</span><span class="n">markdown</span><span class="p">)</span>
+        <span class="c1"># Render literal {{ / {% from post content through Liquid instead of</span>
+        <span class="c1"># executing them as template code.</span>
+        <span class="n">markdown</span><span class="p">.</span><span class="nf">gsub</span><span class="p">(</span><span class="sr">/\{\{|\{%/</span><span class="p">)</span> <span class="k">do</span> <span class="o">|</span><span class="n">delimiter</span><span class="o">|</span>
+          <span class="n">delimiter</span> <span class="o">==</span> <span class="s2">"{{"</span> <span class="p">?</span> <span class="s1">'{{ "{{" }}'</span> <span class="p">:</span> <span class="s1">'{{ "{%" }}'</span>
+        <span class="k">end</span>
+      <span class="k">end</span>
+
+      <span class="k">def</span> <span class="nf">unique_slug</span><span class="p">(</span><span class="n">slug</span><span class="p">,</span> <span class="nb">id</span><span class="p">)</span>
+        <span class="n">candidate</span> <span class="o">=</span> <span class="n">slug</span>
+        <span class="k">if</span> <span class="vi">@used_slugs</span><span class="p">.</span><span class="nf">key?</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+          <span class="n">candidate</span> <span class="o">=</span> <span class="s2">"</span><span class="si">#{</span><span class="n">slug</span><span class="si">}</span><span class="s2">-</span><span class="si">#{</span><span class="nb">id</span><span class="si">}</span><span class="s2">"</span>
+          <span class="n">suffix</span> <span class="o">=</span> <span class="mi">2</span>
+          <span class="k">while</span> <span class="vi">@used_slugs</span><span class="p">.</span><span class="nf">key?</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+            <span class="n">candidate</span> <span class="o">=</span> <span class="s2">"</span><span class="si">#{</span><span class="n">slug</span><span class="si">}</span><span class="s2">-</span><span class="si">#{</span><span class="nb">id</span><span class="si">}</span><span class="s2">-</span><span class="si">#{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">suffix</span> <span class="o">+=</span> <span class="mi">1</span>
+          <span class="k">end</span>
+        <span class="k">end</span>
+
+        <span class="vi">@used_slugs</span><span class="p">[</span><span class="n">candidate</span><span class="p">]</span> <span class="o">=</span> <span class="kp">true</span>
+        <span class="n">candidate</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+
+    <span class="k">class</span> <span class="nc">Generator</span> <span class="o">&lt;</span> <span class="no">Jekyll</span><span class="o">::</span><span class="no">Generator</span>
+      <span class="n">safe</span> <span class="kp">true</span>
+      <span class="n">priority</span> <span class="ss">:highest</span>
+
+      <span class="k">def</span> <span class="nf">generate</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
+        <span class="no">Jekyll</span><span class="p">.</span><span class="nf">logger</span><span class="p">.</span><span class="nf">info</span> <span class="s2">"Posts:"</span><span class="p">,</span> <span class="s2">"fetching remote posts from </span><span class="si">#{</span><span class="no">API_URL</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">remote</span> <span class="o">=</span> <span class="n">fetch_posts</span>
+
+        <span class="n">builder</span> <span class="o">=</span> <span class="no">DocumentBuilder</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span>
+          <span class="ss">site: </span><span class="n">site</span><span class="p">,</span>
+          <span class="ss">categories: </span><span class="n">remote</span><span class="p">[</span><span class="ss">:categories</span><span class="p">],</span>
+          <span class="ss">tags: </span><span class="n">remote</span><span class="p">[</span><span class="ss">:tags</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">documents</span> <span class="o">=</span> <span class="n">remote</span><span class="p">[</span><span class="ss">:posts</span><span class="p">].</span><span class="nf">map</span> <span class="p">{</span> <span class="o">|</span><span class="n">post</span><span class="o">|</span> <span class="n">builder</span><span class="p">.</span><span class="nf">build</span><span class="p">(</span><span class="n">post</span><span class="p">)</span> <span class="p">}</span>
+
+        <span class="c1"># The Z-Blog site is the single source of truth: ignore any local _posts.</span>
+        <span class="n">site</span><span class="p">.</span><span class="nf">posts</span><span class="p">.</span><span class="nf">docs</span><span class="p">.</span><span class="nf">replace</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
+        <span class="n">site</span><span class="p">.</span><span class="nf">posts</span><span class="p">.</span><span class="nf">docs</span><span class="p">.</span><span class="nf">sort!</span>
+        <span class="no">Jekyll</span><span class="p">.</span><span class="nf">logger</span><span class="p">.</span><span class="nf">info</span> <span class="s2">"Posts:"</span><span class="p">,</span> <span class="s2">"loaded </span><span class="si">#{</span><span class="n">documents</span><span class="p">.</span><span class="nf">length</span><span class="si">}</span><span class="s2"> remote posts"</span>
+      <span class="k">end</span>
+
+      <span class="kp">private</span>
+
+      <span class="k">def</span> <span class="nf">fetch_posts</span>
+        <span class="no">BuildFetcher</span><span class="p">.</span><span class="nf">fetch_remote</span><span class="p">(</span><span class="ss">api_url: </span><span class="no">API_URL</span><span class="p">,</span> <span class="ss">per_page: </span><span class="no">PER_PAGE</span><span class="p">,</span> <span class="ss">timeout: </span><span class="no">TIMEOUT</span><span class="p">)</span>
+      <span class="k">end</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+</pre></table></code></div></div><h2 id="后续可扩展方向"><span class="me-2">后续可扩展方向</span><a href="#后续可扩展方向" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2><ul><li><strong>增量构建</strong>：结合 Jekyll 的 <code class="language-plaintext highlighter-rouge">--incremental</code>，按 <code class="language-plaintext highlighter-rouge">UpdateTime</code> 缓存上次构建的 Markdown 结果，只重新拉变更的文章；<li><strong>缓存到 <code class="language-plaintext highlighter-rouge">.jekyll-cache/</code></strong>：<code class="language-plaintext highlighter-rouge">jekyll-cache</code> 插件本身就能存中间数据，配合使用可以减少 API 请求；<li><strong>导出图片</strong>：把 Z-BlogPHP 的附件图片在构建时同步到 <code class="language-plaintext highlighter-rouge">assets/</code> 或 CDN，避免外链失效；<li><strong><code class="language-plaintext highlighter-rouge">jekyll-feed</code> / <code class="language-plaintext highlighter-rouge">jekyll-sitemap</code> 兼容</strong>：因为文档是原生 <code class="language-plaintext highlighter-rouge">Jekyll::Document</code>，这两个插件可以直接工作，无需额外适配；<li><strong>多语言</strong>：Z-BlogPHP 有多个分类时，可以按分类拆成不同的 collection 或者按语言过滤。</ul><p>整体思路就是“把远程 CMS 当上游、把 Jekyll 当渲染层”，插件只负责拉取和转换，剩下的都交给 Jekyll 生态。如果你也在做类似迁移，可以直接拿这份代码当起点改。</p></div><div class="post-tail-wrapper text-muted"><div class="d-flex justify-content-between align-items-center gap-3 mb-3"><div class="post-meta"> <i class="far fa-folder-open fa-fw me-1"></i> <a href="/categories/devlog/">devlog</a></div><div class="post-edit"> <a href="https://github.com/exyonefs/exyonefs.github.io/edit/main/_posts/2027-01-01-2701d7lxxn.md" target="_blank" rel="noopener" > <i class="fa fa-pen fa-fw me-1"></i> <span>编辑此文</span> </a></div></div><div class="post-tags"> <i class="fa fa-tags fa-fw me-1"></i> <a href="/tags/jekyll/" class="post-tag no-text-decoration" >jekyll</a> <a href="/tags/hosting/" class="post-tag no-text-decoration" >hosting</a> <a href="/tags/site-built/" class="post-tag no-text-decoration" >site-built</a> <a href="/tags/frontend/" class="post-tag no-text-decoration" >frontend</a> <a href="/tags/ssg/" class="post-tag no-text-decoration" >ssg</a></div><div class=" post-tail-bottom d-flex justify-content-between align-items-center mt-5 pb-2 " ><div class="license-wrapper"> 本文由作者按照 <a href="https://creativecommons.org/licenses/by/4.0/"> CC BY 4.0 </a> 进行授权</div><div class="share-wrapper d-flex align-items-center"> <span class="share-label text-muted">分享</span> <span class="share-icons"> <a href="https://twitter.com/intent/tweet?text=%E9%80%9A%E8%BF%87%E4%B8%80%E4%B8%AA%E6%8F%92%E4%BB%B6%EF%BC%8C%E8%AE%A9%20Jekyll%20%E6%8A%93%E5%8F%96%20Z-BlogPHP%20%E7%9A%84%E6%96%87%E7%AB%A0%E6%95%B0%E6%8D%AE%E5%B9%B6%E6%89%A7%E8%A1%8C%E6%9E%84%E5%BB%BA%20-%20Exyone's%20Blog&url=https%3A%2F%2Fexyon.ee%2Fposts%2F2701d7lxxn%2F" target="_blank" rel="noopener" data-bs-toggle="tooltip" data-bs-placement="top" title="Twitter" aria-label="Twitter"> <i class="fa-fw fa-brands fa-square-x-twitter"></i> </a> <a href="https://www.facebook.com/sharer/sharer.php?title=%E9%80%9A%E8%BF%87%E4%B8%80%E4%B8%AA%E6%8F%92%E4%BB%B6%EF%BC%8C%E8%AE%A9%20Jekyll%20%E6%8A%93%E5%8F%96%20Z-BlogPHP%20%E7%9A%84%E6%96%87%E7%AB%A0%E6%95%B0%E6%8D%AE%E5%B9%B6%E6%89%A7%E8%A1%8C%E6%9E%84%E5%BB%BA%20-%20Exyone's%20Blog&u=https%3A%2F%2Fexyon.ee%2Fposts%2F2701d7lxxn%2F" target="_blank" rel="noopener" data-bs-toggle="tooltip" data-bs-placement="top" title="Facebook" aria-label="Facebook"> <i class="fa-fw fab fa-facebook-square"></i> </a> <a href="https://service.weibo.com/share/share.php?title=%E9%80%9A%E8%BF%87%E4%B8%80%E4%B8%AA%E6%8F%92%E4%BB%B6%EF%BC%8C%E8%AE%A9%20Jekyll%20%E6%8A%93%E5%8F%96%20Z-BlogPHP%20%E7%9A%84%E6%96%87%E7%AB%A0%E6%95%B0%E6%8D%AE%E5%B9%B6%E6%89%A7%E8%A1%8C%E6%9E%84%E5%BB%BA%20-%20Exyone's%20Blog&url=https%3A%2F%2Fexyon.ee%2Fposts%2F2701d7lxxn%2F" target="_blank" rel="noopener" data-bs-toggle="tooltip" data-bs-placement="top" title="Weibo" aria-label="Weibo"> <i class="fa-fw fab fa-weibo"></i> </a> <script defer type="module" src="https://cdn.jsdelivr.net/npm/@justinribeiro/share-to-mastodon/+esm"></script> <button class="btn text-start" data-bs-toggle="tooltip" data-bs-placement="top" title="Mastodon" aria-label="Mastodon"> <share-to-mastodon class="share-mastodon" message="%E9%80%9A%E8%BF%87%E4%B8%80%E4%B8%AA%E6%8F%92%E4%BB%B6%EF%BC%8C%E8%AE%A9%20Jekyll%20%E6%8A%93%E5%8F%96%20Z-BlogPHP%20%E7%9A%84%E6%96%87%E7%AB%A0%E6%95%B0%E6%8D%AE%E5%B9%B6%E6%89%A7%E8%A1%8C%E6%9E%84%E5%BB%BA%20-%20Exyone's%20Blog" url="https%3A%2F%2Fexyon.ee%2Fposts%2F2701d7lxxn%2F"customInstanceList="[{&quot;label&quot;:&quot;mastodon.social&quot;,&quot;link&quot;:&quot;https://mastodon.social/&quot;},{&quot;label&quot;:&quot;mastodon.online&quot;,&quot;link&quot;:&quot;https://mastodon.online/&quot;},{&quot;label&quot;:&quot;fosstodon.org&quot;,&quot;link&quot;:&quot;https://fosstodon.org/&quot;},{&quot;label&quot;:&quot;photog.social&quot;,&quot;link&quot;:&quot;https://photog.social/&quot;}]" > <i class="fa-fw fa-brands fa-mastodon"></i> </share-to-mastodon> </button> <a href="https://bsky.app/intent/compose?text=%E9%80%9A%E8%BF%87%E4%B8%80%E4%B8%AA%E6%8F%92%E4%BB%B6%EF%BC%8C%E8%AE%A9%20Jekyll%20%E6%8A%93%E5%8F%96%20Z-BlogPHP%20%E7%9A%84%E6%96%87%E7%AB%A0%E6%95%B0%E6%8D%AE%E5%B9%B6%E6%89%A7%E8%A1%8C%E6%9E%84%E5%BB%BA%20-%20Exyone's%20Blog%20https%3A%2F%2Fexyon.ee%2Fposts%2F2701d7lxxn%2F" target="_blank" rel="noopener" data-bs-toggle="tooltip" data-bs-placement="top" title="Bluesky" aria-label="Bluesky"> <i class="fa-fw fa-brands fa-bluesky"></i> </a> <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fexyon.ee%2Fposts%2F2701d7lxxn%2F&title=%E9%80%9A%E8%BF%87%E4%B8%80%E4%B8%AA%E6%8F%92%E4%BB%B6%EF%BC%8C%E8%AE%A9%20Jekyll%20%E6%8A%93%E5%8F%96%20Z-BlogPHP%20%E7%9A%84%E6%96%87%E7%AB%A0%E6%95%B0%E6%8D%AE%E5%B9%B6%E6%89%A7%E8%A1%8C%E6%9E%84%E5%BB%BA%20-%20Exyone's%20Blog" target="_blank" rel="noopener" data-bs-toggle="tooltip" data-bs-placement="top" title="Reddit" aria-label="Reddit"> <i class="fa-fw fa-brands fa-square-reddit"></i> </a> <button id="copy-link" aria-label="Copy link" class="btn small" data-bs-toggle="tooltip" data-bs-placement="top" title="分享链接" data-title-succeed="链接已复制！" > <i class="fa-fw fas fa-link pe-none fs-6"></i> </button> </span></div></div></div></article></main><aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 text-muted"><div class="access"><section id="access-lastmod"><h2 class="panel-heading">最近更新</h2><ul class="content list-unstyled ps-0 pb-1 ms-1 mt-2"><li class="text-truncate lh-lg"> <a href="/posts/27019b81mf/">现代语文教育对古典诗词曲的两大误解：“愈趋自由”的格律与“豪放”、“婉约”二分法</a><li class="text-truncate lh-lg"> <a href="/posts/2701d7lxxn/">通过一个插件，让 Jekyll 抓取 Z-BlogPHP 的文章数据并执行构建</a><li class="text-truncate lh-lg"> <a href="/posts/2701h4a27j/">我把我自己“蒸馏”了：我根据自己的写作习惯和经验，编写了一份 AI 写作辅助提示词</a><li class="text-truncate lh-lg"> <a href="/posts/2612uwomzb/">关于“坍绛阁”与《坍绛词集》二三事</a><li class="text-truncate lh-lg"> <a href="/posts/2609djqfln/">可恨无情偏负义，醒时犹念薄情人，一杯愁绪度晨昏</a></ul></section><section><h2 class="panel-heading">热门标签</h2><div class="d-flex flex-wrap mt-3 mb-1 me-3"> <a class="post-tag btn btn-outline-primary" href="/tags/hosting/">hosting</a> <a class="post-tag btn btn-outline-primary" href="/tags/life/">life</a> <a class="post-tag btn btn-outline-primary" href="/tags/open-source/">open-source</a> <a class="post-tag btn btn-outline-primary" href="/tags/site-built/">site-built</a> <a class="post-tag btn btn-outline-primary" href="/tags/gadgets/">gadgets</a> <a class="post-tag btn btn-outline-primary" href="/tags/language/">language</a> <a class="post-tag btn btn-outline-primary" href="/tags/ai/">ai</a> <a class="post-tag btn btn-outline-primary" href="/tags/bible/">bible</a> <a class="post-tag btn btn-outline-primary" href="/tags/frontend/">frontend</a> <a class="post-tag btn btn-outline-primary" href="/tags/history/">history</a></div></section></div><div class="toc-border-cover z-3"></div><section id="toc-wrapper" class="invisible position-sticky ps-0 pe-4 pb-4"><h2 class="panel-heading ps-3 pb-2 mb-0">文章内容</h2><nav id="toc"></nav></section></aside></div><div class="row"><div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 px-md-4"><aside id="related-posts" aria-labelledby="related-label"><h3 class="mb-4" id="related-label">相关文章</h3><nav class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 mb-4"><article class="col"> <a href="/posts/2610lvrqhh/" class="post-preview card h-100"><div class="card-body"> <time data-ts="1792108800" data-df="YYYY/MM/DD" > 2026/10/16 </time><h4 class="pt-0 my-2">Jekyll Chirpy 主题定制教程，覆盖机制与注入钩子的实现方案</h4><div class="text-muted"><p>如果需要文中的源代码，可以直接访问 GitHub 仓库 获取。 先插一句题外话。细心的朋友可能发现，我把 GitHub 用户名从 exyone-js 改成了 exyonefs。原因说来简单：以 JavaScript 命名的项目实在烂大街，F# 反而更有新鲜感；况且在 GitHub Pages 的域名里，exyonefs.github.io 比 exyone-js.github.io 更紧凑...</p></div></div></a></article><article class="col"> <a href="/posts/26118aizd1/" class="post-preview card h-100"><div class="card-body"> <time data-ts="1795824000" data-df="YYYY/MM/DD" > 2026/11/28 </time><h4 class="pt-0 my-2">博客文章 URL 设计：扁平、分类还是日期？</h4><div class="text-muted"><p>谷歌 SEO 团队多次指出，URL 对 SEO 的影响微乎其微，语义 URL 不一定优于随机 URL——事实上，不少门户网站用的正是随机 URL。 2026 年 10 月，Google 的 Gary Illyes 在一档新的技术 SEO 视频系列中说得更直接：URL 或域名中的关键词是“一个极其微小的信号”，只有当 Google “完全没有其他东西可看”时才会起作用，比如一个刚上线几秒钟、...</p></div></div></a></article><article class="col"> <a href="/posts/2609ftw84f/" class="post-preview card h-100"><div class="card-body"> <time data-ts="1789171200" data-df="YYYY/MM/DD" > 2026/09/12 </time><h4 class="pt-0 my-2">博客搬家简记：回归 Jekyll 并为 Chirpy 主题接入 Waline 评论系统</h4><div class="text-muted"><p>前言：由于没有按捺住折腾的心，本文中对 Waline 的改造被我再度爆改升级，由于篇幅限制，不在本文中赘述了，欢迎访问仓库查看源码。 这个站点又被我搬回 Jekyll Chirpy 了。 折腾一圈之后的判断其实很简单：Jekyll 成熟、稳定、省心，适合现在的我。 一、为什么搬回 Jekyll 倒不是说 Halo 不好，也不是之前用 Eleventy 自己搭的博客不行，而是越折腾越...</p></div></div></a></article></nav></aside><nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation"> <a href="/posts/2612es7lys/" class="btn btn-outline-primary" aria-label="上一篇" ><p>新的一年就要到了，我却什么都没准备好…</p></a> <a href="/posts/2701h4a27j/" class="btn btn-outline-primary" aria-label="下一篇" ><p>我把我自己“蒸馏”了：我根据自己的写作习惯和经验，编写了一份 AI 写作辅助提示词</p></a></nav><footer aria-label="Site Info" class="site-footer"><div class="d-flex flex-column justify-content-center text-muted flex-lg-row justify-content-lg-between align-items-lg-center pb-lg-3"><p class="mb-0 copyright"> © <span id="year"></span> · <em class="fst-normal">exyone</em> <i class="fas fa-heartbeat heartbeat-icon"></i> 69 posts · 28 tags</p><p class="mb-0"> Built with <a href="https://jekyllrb.com" target="_blank" rel="noopener">Jekyll</a> &amp; <a href="https://github.com/cotes2020/jekyll-theme-chirpy" target="_blank" rel="noopener">Chirpy</a> · Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a> · <a href="https://www.cloudflare.com" target="_blank" rel="noopener">Cloudflare CDN</a></p></div><div id="jsi-flying-fish-container" class="fish-stage" aria-hidden="true"></div></footer><script> (() => { 'use strict'; const POINT_INTERVAL = 5; const FISH_COUNT = 4; const MAX_INTERVAL_COUNT = 85; const INIT_HEIGHT_RATE = 0.5; const THRESHOLD = 50; const WATCH_INTERVAL = 100; const SPRING_CONSTANT = 0.03; const SPRING_FRICTION = 0.9; const WAVE_SPREAD = 0.26; const ACCELARATION_RATE = 0.008; const GRAVITY = 0.4; class SurfacePoint { constructor(renderer, x) { this.renderer = renderer; this.x = x; this.initHeight = renderer.height * INIT_HEIGHT_RATE; this.height = this.initHeight; this.fy = 0; this.force = { previous: 0, next: 0 }; } setPreviousPoint(previous) { this.previous = previous; } setNextPoint(next) { this.next = next; } interfere(y, velocity) { const { height } = this.renderer; this.fy = height * ACCELARATION_RATE * ((height - this.height - y) >= 0 ? -1 : 1) * Math.abs(velocity); } updateSelf() { this.fy += SPRING_CONSTANT * (this.initHeight - this.height); this.fy *= SPRING_FRICTION; this.height += this.fy; } updateNeighbors() { if (this.previous) { this.force.previous = WAVE_SPREAD * (this.height - this.previous.height); } if (this.next) { this.force.next = WAVE_SPREAD * (this.height - this.next.height); } } render(context) { if (this.previous) { this.previous.height += this.force.previous; this.previous.fy += this.force.previous; } if (this.next) { this.next.height += this.force.next; this.next.fy += this.force.next; } context.lineTo(this.x, this.renderer.height - this.height); } } class Fish { constructor(renderer) { this.renderer = renderer; this.init(); } init() { const { width, height } = this.renderer; this.direction = Math.random() < 0.5; this.x = this.direction ? width + THRESHOLD : -THRESHOLD; this.previousY = this.y; this.vx = this.getRandomValue(3, 7.5) * (this.direction ? -1 : 1); this.y = this.getRandomValue(height * 2 / 10, height * 6 / 10); this.vy = this.getRandomValue(-4, -1.8); this.ay = this.getRandomValue(-0.15, -0.04); this.isOut = false; this.theta = 0; this.phi = 0; this.hue = Math.random() * 360; } getRandomValue(min, max) { return min + (max - min) * Math.random(); } controlStatus() { const { width, height } = this.renderer; this.previousY = this.y; this.x += this.vx; this.y += this.vy; this.vy += this.ay; if (this.y < height * INIT_HEIGHT_RATE) { this.vy += GRAVITY; this.isOut = true; } else { if (this.isOut) { this.ay = this.getRandomValue(-0.15, -0.04); } this.isOut = false; } if (!this.isOut) { this.theta += Math.PI / 20; this.theta %= Math.PI * 2; this.phi += Math.PI / 30; this.phi %= Math.PI * 2; } this.renderer.generateEpicenter( this.x + (this.direction ? -1 : 1) * THRESHOLD, this.y, this.y - this.previousY ); if ((this.vx > 0 && this.x > width + THRESHOLD) || (this.vx < 0 && this.x < -THRESHOLD)) { this.init(); } } render(context) { const { saturation, lightness } = this.renderer.palette; context.save(); context.fillStyle = `hsl(${this.hue}, ${saturation}%, ${lightness}%)`; context.translate(this.x, this.y); context.rotate(Math.PI + Math.atan2(this.vy, this.vx)); context.scale(1, this.direction ? 1 : -1); context.beginPath(); context.moveTo(-30, 0); context.bezierCurveTo(-20, 15, 15, 10, 40, 0); context.bezierCurveTo(15, -10, -20, -15, -30, 0); context.fill(); context.save(); context.translate(40, 0); context.scale(0.9 + 0.2 * Math.sin(this.theta), 1); context.beginPath(); context.moveTo(0, 0); context.quadraticCurveTo(5, 10, 20, 8); context.quadraticCurveTo(12, 5, 10, 0); context.quadraticCurveTo(12, -5, 20, -8); context.quadraticCurveTo(5, -10, 0, 0); context.fill(); context.restore(); context.save(); context.translate(-3, 0); context.rotate(Math.PI / 3 + Math.PI / 10 * Math.sin(this.phi)); context.beginPath(); context.moveTo(-5, 0); context.bezierCurveTo(-10, -10, -10, -30, 0, -40); context.bezierCurveTo(12, -25, 8, -10, 0, 0); context.closePath(); context.fill(); context.restore(); context.restore(); this.controlStatus(); } } class Renderer { constructor() { this.$window = window; this.$container = document.getElementById('jsi-flying-fish-container'); this.$canvas = document.createElement('canvas'); this.$container.appendChild(this.$canvas); this.context = this.$canvas.getContext('2d'); this.points = []; this.fishes = []; this.watchIds = []; this.watchWindowSize = this.watchWindowSize.bind(this); this.jdugeToStopResize = this.jdugeToStopResize.bind(this); this.startEpicenter = this.startEpicenter.bind(this); this.moveEpicenter = this.moveEpicenter.bind(this); this.render = this.render.bind(this); } init() { this.setup(); this.bindEvent(); this.render(); } createSurfacePoints() { const count = Math.round(this.width / POINT_INTERVAL); this.pointInterval = this.width / (count - 1); this.points.push(new SurfacePoint(this, 0)); for (let i = 1; i < count; i++) { const point = new SurfacePoint(this, i * this.pointInterval); const previous = this.points[i - 1]; point.setPreviousPoint(previous); previous.setNextPoint(point); this.points.push(point); } } expandStage() { const wrapper = document.getElementById('main-wrapper'); const footer = this.$container.parentNode; if (!wrapper || !footer) { return; } const bounds = wrapper.getBoundingClientRect(); const offset = footer.getBoundingClientRect(); footer.style.setProperty('--fish-extend-left', `${bounds.left - offset.left}px`); footer.style.setProperty('--fish-extend-width', `${bounds.width}px`); } readPalette() { const styles = this.$window.getComputedStyle(this.$container); const number = (name, fallback) => { const value = parseFloat(styles.getPropertyValue(name)); return Number.isFinite(value) ? value : fallback; }; this.palette = { water: styles.getPropertyValue('--fish-water').trim() || 'hsl(0, 0%, 95%)', saturation: number('--fish-saturation', 75), lightness: number('--fish-lightness', 62) }; } setup() { this.readPalette(); this.expandStage(); this.points.length = 0; this.fishes.length = 0; this.watchIds.length = 0; this.intervalCount = MAX_INTERVAL_COUNT; this.width = this.$container.clientWidth; this.height = this.$container.clientHeight; this.fishCount = FISH_COUNT * this.width / 500 * this.height / 500; this.$canvas.width = this.width; this.$canvas.height = this.height; this.fishes.push(new Fish(this)); this.createSurfacePoints(); } watchWindowSize() { this.clearTimer(); this.tmpWidth = this.$window.innerWidth; this.tmpHeight = this.$window.innerHeight; this.watchIds.push(setTimeout(this.jdugeToStopResize, WATCH_INTERVAL)); } clearTimer() { while (this.watchIds.length > 0) { clearTimeout(this.watchIds.pop()); } } jdugeToStopResize() { const width = this.$window.innerWidth; const height = this.$window.innerHeight; const stopped = width === this.tmpWidth && height === this.tmpHeight; this.tmpWidth = width; this.tmpHeight = height; if (stopped) { this.setup(); } } bindEvent() { this.$window.addEventListener('resize', this.watchWindowSize); this.$container.addEventListener('mouseenter', this.startEpicenter); this.$container.addEventListener('mousemove', this.moveEpicenter); const syncPalette = () => this.readPalette(); new MutationObserver(syncPalette).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme', 'data-theme'] }); const darkQuery = this.$window.matchMedia('(prefers-color-scheme: dark)'); if (darkQuery.addEventListener) { darkQuery.addEventListener('change', syncPalette); } else if (darkQuery.addListener) { darkQuery.addListener(syncPalette); } } getAxis(event) { const { left, top } = this.$container.getBoundingClientRect(); return { x: event.clientX - left, y: event.clientY - top }; } startEpicenter(event) { this.axis = this.getAxis(event); } moveEpicenter(event) { const axis = this.getAxis(event); if (!this.axis) { this.axis = axis; } this.generateEpicenter(axis.x, axis.y, axis.y - this.axis.y); this.axis = axis; } generateEpicenter(x, y, velocity) { if (y < this.height / 2 - THRESHOLD || y > this.height / 2 + THRESHOLD) { return; } const index = Math.round(x / this.pointInterval); if (index < 0 || index >= this.points.length) { return; } this.points[index].interfere(y, velocity); } controlStatus() { for (const point of this.points) { point.updateSelf(); } for (const point of this.points) { point.updateNeighbors(); } if (this.fishes.length < this.fishCount) { if (--this.intervalCount === 0) { this.intervalCount = MAX_INTERVAL_COUNT; this.fishes.push(new Fish(this)); } } } render() { requestAnimationFrame(this.render); this.controlStatus(); this.context.clearRect(0, 0, this.width, this.height); this.context.save(); this.context.globalCompositeOperation = 'xor'; this.context.fillStyle = this.palette.water; this.context.beginPath(); this.context.moveTo(0, this.height); for (const point of this.points) { point.render(this.context); } this.context.lineTo(this.width, this.height); this.context.closePath(); this.context.fill(); this.context.restore(); for (const fish of this.fishes) { fish.render(this.context); } } } const init = () => { if (document.getElementById('jsi-flying-fish-container')) { new Renderer().init(); } const yearEl = document.getElementById('year'); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } }; if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); } })(); </script></div></div><div id="search-result-wrapper" class="d-flex justify-content-center d-none"><div class="col-11 content"><div id="search-hints"><section><h2 class="panel-heading">热门标签</h2><div class="d-flex flex-wrap mt-3 mb-1 me-3"> <a class="post-tag btn btn-outline-primary" href="/tags/hosting/">hosting</a> <a class="post-tag btn btn-outline-primary" href="/tags/life/">life</a> <a class="post-tag btn btn-outline-primary" href="/tags/open-source/">open-source</a> <a class="post-tag btn btn-outline-primary" href="/tags/site-built/">site-built</a> <a class="post-tag btn btn-outline-primary" href="/tags/gadgets/">gadgets</a> <a class="post-tag btn btn-outline-primary" href="/tags/language/">language</a> <a class="post-tag btn btn-outline-primary" href="/tags/ai/">ai</a> <a class="post-tag btn btn-outline-primary" href="/tags/bible/">bible</a> <a class="post-tag btn btn-outline-primary" href="/tags/frontend/">frontend</a> <a class="post-tag btn btn-outline-primary" href="/tags/history/">history</a></div></section></div><div id="search-results" class="d-flex flex-wrap justify-content-center text-muted mt-3"></div></div></div></div><aside aria-label="Scroll to Top"> <button id="back-to-top" type="button" class="btn btn-lg btn-box-shadow"> <i class="fas fa-angle-up"></i> </button></aside></div><div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div><aside id="notification" class="toast w-auto rounded-5 text-nowrap" role="alert" aria-live="assertive" aria-atomic="true" data-bs-animation="true" data-bs-autohide="false" ><div class="d-flex align-items-center"><div class="toast-body ps-3">发现新内容</div><button type="button" class="btn btn-primary btn-sm rounded-2 py-0" aria-label="Update" >更新</button> <button type="button" class="btn-close mx-3 ms-2" data-bs-dismiss="toast" aria-label="Close" ></button></div></aside><noscript><p class="waline-noscript">Comments require JavaScript.</p></noscript><link rel="stylesheet" href="/assets/libs/waline/waline.css"> <script type="module"> (function () { const footer = document.querySelector('footer'); if (!footer) return; /* ---------------- config ---------------- */ const walineConfig = { el: null, /* assigned below */ serverURL: "https://cmt.exyon.ee", /* Chirpy 7.x signals dark mode via `data-bs-theme` on<html>. */ dark: "html[data-bs-theme=\"dark\"]", lang: "zh-CN", emoji: ["https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/weibo","https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/tieba","https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/bilibili","https://cdn.jsdelivr.net/npm/@waline/emojis@1.4.0/qq"], meta: ["nick","mail","link"], requiredMeta: ["nick"], login: "enable",imageUploader: "disable", pageview: true }; /* ---------------- dom ---------------- */ const wrapper = document.createElement('div'); wrapper.id = 'comments-wrapper'; const walineBox = document.createElement('div'); walineBox.id = 'waline'; walineConfig.el = walineBox; footer.insertAdjacentElement('beforebegin', wrapper); wrapper.appendChild(walineBox); /* ---------------- waline ---------------- */ const walineUrl = "/assets/libs/waline/waline.js"; let loaded = false; function loadWaline() { if (loaded) return; loaded = true; import(walineUrl) .then((m) => m.init(walineConfig)) .catch(() => { /* stay silent on load failure */ }); } /* ---------------- lazy load ---------------- */ const observer = new IntersectionObserver( (entries) => { if (entries[0].isIntersecting) { observer.disconnect(); loadWaline(); } }, { rootMargin: '400px 0px' } ); observer.observe(wrapper); })(); </script> <script> document.addEventListener('DOMContentLoaded', () => { SimpleJekyllSearch({ searchInput: document.getElementById('search-input'), resultsContainer: document.getElementById('search-results'), json: '/assets/js/data/search.json', searchResultTemplate: '<article class="px-1 px-sm-2 px-lg-4 px-xl-0"><header><h2><a href="{url}">{title}</a></h2><div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1"> {categories} {tags}</div></header><p>{content}</p></article>', noResultsText: '<p class="mt-5">搜索结果为空</p>', templateMiddleware: function(prop, value, template) { if (prop === 'categories') { if (value === '') { return `${value}`; } else { return `<div class="me-sm-4"><i class="far fa-folder fa-fw"></i>${value}</div>`; } } if (prop === 'tags') { if (value === '') { return `${value}`; } else { return `<div><i class="fa fa-tag fa-fw"></i>${value}</div>`; } } } }); }); </script>
