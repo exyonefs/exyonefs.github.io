@@ -6,18 +6,16 @@ title: "友链"
 comments: true
 ---
 
-> 注意：由于本站已进入半归档状态，新的友链申请请到主页上标出的新站点提交
-{: .prompt-warning }
-
 ### 我的站点
 
 | 名称 | 网址 | 描述 |
 | --- | --- | --- |
-| Exyone Blog | <https://exyon.ee> | 基于 Jekyll 搭建的个人博客 |
-| Exyone Blog | <https://blog.exyon.ee> | 基于 Z-BlogPHP 搭建的个人博客 |
+| Exyone Blog | <https://exyon.ee> | 基于 Jekyll 搭建，托管于 Cloudflare Pages |
+| Exyone Blog | <https://blog.exyon.ee> | 基于 Z-Blog 搭建，使用 Cloudflare Tunnel 内网穿透 |
 | Exyone Git | <https://git.exyon.ee> | 自建的代码托管服务，基于 OneDev 搭建 |
-| 镜像站 1 | <https://exyonefs.github.io> | 本站镜像，托管于 GitHub Pages |
+| 镜像站 1 | <https://exyone.is-a.dev> | 本站镜像，托管于 GitHub Pages |
 | 镜像站 2 | <https://exyone.netlify.app> | 本站镜像，托管于 Netlify |
+| 镜像站 3 | <https://www.exyone.top> | 本站镜像，托管于 Vercel |
 
 ### 特别推荐
 
@@ -27,6 +25,8 @@ comments: true
 | Mayx Blog | <https://mayx.eu.org> | Mayx's Home Page |
 | 爱吃猫的鱼 | <https://blog.talen.top> | 前景可待，未来可期 |
 | 清羽 〄 飞扬 | <https://blog.liushen.fun> | 柳影曳曳，清酒孤灯，扬笔撒墨，心境如霜 |
+| 博客俱乐部（BC） | <https://www.blogsclub.org> | 也许是最优秀的中文博客聚合网站 |
+| 中国天主教 | <https://www.chinacatholic.cn> | 神说，要有光 |
 
 ### 中文友链
 
@@ -58,8 +58,6 @@ comments: true
 | Joelchrono | <https://joelchrono.xyz> |
 | Krymtkts | <https://krymtkts.github.io> |
 | Nathan | <https://nthp.me> |
-
-下方折叠区提供了来源于 BlogsClub 的友链博主动态源，可实时查看朋友们的最新文章。
 
 > **本站信息**  
 > 站点名称：Exyone's Blog  
@@ -111,15 +109,5 @@ comments: true
 - 代表文章或 RSS：<https://example.com/feed.xml>
 
 我会在方便时查看并回复；通过审核后会尽快添加贵站友链。本站保留是否交换友链的最终决定权。
-
-</details>
-
-<details markdown="1">
-<summary><strong>BlogsClub 友链博主动态（点击展开）</strong></summary>
-
-以下为来源于 [BlogsClub](https://www.blogsclub.org) 的友链博主动态组件，实时更新。
-
-<follows-widget blog="567"></follows-widget>
-<script src="https://www.blogsclub.org/resources/plugins/follows_widget_v1.0.2.min.js"></script>
 
 </details>
